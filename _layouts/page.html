@@ -5,6 +5,15 @@ layout: base
 {%- assign _page_type = page.type | default: layout.type | default: site.data.variables.default.page.type -%}
 {%- assign _article_header_type = page.article_header.type | default: layout.article_header.type -%}
 
+{%- assign _is_journal_article = false -%}
+{%- if page.journal_article == true -%}
+  {%- assign _is_journal_article = true -%}
+{%- elsif page.journal_article != false and _page_type == 'article' -%}
+  {%- if page.content contains 'citation_title' or page.content contains '## Metadata' or page.content contains '## metadata' -%}
+    {%- assign _is_journal_article = true -%}
+  {%- endif -%}
+{%- endif -%}
+
 {%- include snippets/assign.html
   target=layout.header source0=page.header -%}
 {%- assign _header = __return -%}
@@ -60,7 +69,9 @@ layout: base
     {%- if _footer == false -%}
       {%- assign _page_main_class = _page_main_class | append: ' hide-footer' -%}
     {%- endif -%}
-    {%- if page.aside -%}
+    {%- if _is_journal_article -%}
+      {%- assign _page_main_class = _page_main_class | append: ' page__main--journal' -%}
+    {%- elsif page.aside -%}
       {%- assign _page_main_class = _page_main_class | append: ' has-aside' -%}
     {%- elsif _full_width -%}
       {%- assign _page_main_class = _page_main_class | append: ' full-width' -%}
@@ -83,6 +94,7 @@ layout: base
 
 
         <div class="page__content">
+        {%- unless _is_journal_article -%}
         {%- if _article_header_type == 'overlay' or _article_header_type == 'cover' -%}
 
           {%- if _article_header_type == 'overlay' -%}
@@ -176,6 +188,7 @@ layout: base
           {%- endif -%}
 
         {%- endif -%}
+        {%- endunless -%}
 
 
         {%- if _full_width == false -%}
@@ -184,7 +197,7 @@ layout: base
             <div class="grid grid--reverse">
 
               <div class="col-aside d-print-none js-col-aside">
-                {%- if page.aside -%}
+                {%- if page.aside and _is_journal_article == false -%}
                   <aside class="page__aside js-page-aside">
                     {%- include aside/toc.html -%}
                   </aside>
@@ -201,7 +214,9 @@ layout: base
                   <article>
                 {%- endif -%}
 
-                {%- if _article_header_type == 'overlay' or page.article_header == false -%}
+                {%- if _is_journal_article -%}
+                  {%- include article-info.html article=page html=false -%}
+                {%- elsif _article_header_type == 'overlay' or page.article_header == false -%}
                   {%- include article-header.html article=page html=false -%}
                   {%- include article-info.html article=page html=false -%}
                 {%- else -%}
@@ -258,7 +273,7 @@ layout: base
 <script>{%- include scripts/components/sidebar.js -%}</script>
 {%- endif -%}
 
-{%- if page.aside -%}
+{%- if page.aside and _is_journal_article == false -%}
 <script>
   /* toc must before affix, since affix need to konw toc' height. */
   {%- if page.aside.toc -%}{%- include scripts/aside/toc.js -%}{%- endif -%}

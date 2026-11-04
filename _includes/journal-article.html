@@ -1,0 +1,883 @@
+{%- include snippets/get-article-title.html article=page -%}
+{%- assign _article_title = __return -%}
+
+{%- assign _cover_src = nil -%}
+{%- if page.article_header.background_image.src -%}
+  {%- assign _cover_src = page.article_header.background_image.src -%}
+{%- elsif page.article_header.image.src -%}
+  {%- assign _cover_src = page.article_header.image.src -%}
+{%- elsif page.cover -%}
+  {%- assign _cover_src = page.cover -%}
+{%- endif -%}
+{%- if _cover_src -%}
+  {%- include snippets/get-nav-url.html path=_cover_src -%}
+  {%- assign _cover_src = __return -%}
+{%- endif -%}
+
+{%- assign _pub_type = 'Article' -%}
+{%- assign _tags_joined = page.tags | join: '||' | downcase -%}
+{%- if _tags_joined contains 'walkthrough' -%}
+  {%- assign _pub_type = 'Walkthrough' -%}
+{%- elsif _tags_joined contains 'playground' -%}
+  {%- assign _pub_type = 'Playground' -%}
+{%- elsif _tags_joined contains 'special issue' or _tags_joined contains 'ludic-you-love' -%}
+  {%- assign _pub_type = 'Special Issue' -%}
+{%- elsif _tags_joined contains 'llpx-symposium' -%}
+  {%- assign _pub_type = 'Symposium Paper' -%}
+{%- endif -%}
+
+{%- assign _volume_from_tag = '' -%}
+{%- for _t in page.tags -%}
+  {%- assign _t_down = _t | downcase | strip -%}
+  {%- if _t_down contains 'volume ' -%}
+    {%- assign _volume_from_tag = _t_down | replace: 'volume ', '' | strip -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- include snippets/assign.html
+  target=site.data.variables.default.page.license
+  source0=layout.license source1=page.license -%}
+{%- assign _license = __return -%}
+{%- assign _license_data = nil -%}
+{%- if _license != false -%}
+  {%- assign _data_license = site.data.licenses -%}
+  {%- if site.license -%}
+    {%- assign _license_data = _data_license[site.license] -%}
+  {%- endif -%}
+  {%- if _license != true and _license -%}
+    {%- assign _license_data = _data_license[_license] -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- capture _canonical_url -%}{%- include snippets/page-url.html -%}{%- endcapture -%}
+{%- assign _canonical_url = _canonical_url | strip -%}
+{%- if _canonical_url == '' or _canonical_url == page.url -%}
+  {%- assign _share_default_url = 'https://llpjournal.org' | append: page.url -%}
+{%- else -%}
+  {%- assign _share_default_url = _canonical_url -%}
+{%- endif -%}
+
+{%- include snippets/get-nav-url.html path='/2018/02/01/volume-archives.html' -%}
+{%- assign _volumes_archive_url = __return -%}
+
+<div class="jp-article js-jp-article"
+     data-pub-type="{{ _pub_type | escape }}"
+     data-pub-year="{{ page.date | date: '%Y' }}"
+     data-pub-date="{{ page.date | date: '%Y-%m-%d' }}"
+     data-tag-volume="{{ _volume_from_tag | escape }}"
+     data-volumes-url="{{ _volumes_archive_url | escape }}"
+     data-share-url="{{ _share_default_url | escape }}">
+
+  <div class="jp-scholar-meta js-jp-scholar-meta" hidden></div>
+
+  <!-- Top Opener Banner Card -->
+  <div class="jp-opener-card{% unless _cover_src %} jp-opener-card--no-cover{% endunless %}">
+    {%- if _cover_src -%}
+      <div class="jp-opener-card__media">
+        <img class="jp-opener-card__img js-jp-cover-img" src="{{ _cover_src }}" alt="{{ _article_title | escape }}">
+        <div class="jp-opener-card__overlay">
+          <span class="jp-opener-card__type">{{ _pub_type }}</span>
+          <h1 class="jp-opener-card__title js-jp-title" itemprop="headline">{{ _article_title }}</h1>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="jp-opener-card__plain">
+        <span class="jp-opener-card__type">{{ _pub_type }}</span>
+        <h1 class="jp-opener-card__title js-jp-title" itemprop="headline">{{ _article_title }}</h1>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Two-Column Layout: Main Article Card + Metadata Sidebar Card -->
+  <div class="jp-grid">
+    <div class="jp-main-col">
+      <div class="jp-card jp-main-card">
+        <div class="jp-mobile-downloads d-print-none js-jp-mobile-downloads" hidden></div>
+        <div class="jp-body article__content js-jp-body" itemprop="articleBody">
+          {{ content }}
+        </div>
+      </div>
+    </div>
+
+    <aside class="jp-side-col d-print-none" aria-label="Publication details and downloads">
+      <div class="jp-card jp-side-card">
+
+        <div class="jp-side-section js-jp-downloads-section" hidden>
+          <h3 class="jp-side-heading">Downloads</h3>
+          <div class="jp-downloads-list js-jp-downloads"></div>
+        </div>
+
+        <div class="jp-side-section">
+          <h3 class="jp-side-heading">Share</h3>
+          <div class="jp-share">
+            <label for="jp-share-link" class="sr-only">Share link</label>
+            <input id="jp-share-link" class="jp-share__input js-jp-share-input" type="text" value="{{ _share_default_url }}" readonly>
+            <button type="button" class="jp-share__btn js-jp-share-btn" aria-label="Copy Share Link">
+              <i class="far fa-copy" aria-hidden="true"></i> <span class="js-jp-share-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="jp-side-section js-jp-authors-section" hidden>
+          <h3 class="jp-side-heading js-jp-authors-heading">Authors</h3>
+          <ul class="jp-authors-list js-jp-authors"></ul>
+        </div>
+
+        <div class="jp-side-section js-jp-issue-section" hidden>
+          <h3 class="jp-side-heading">Issue</h3>
+          <div class="jp-side-text js-jp-issue"></div>
+        </div>
+
+        <div class="jp-side-section js-jp-details-section">
+          <h3 class="jp-side-heading">Publication details</h3>
+          <table class="jp-details-table">
+            <tbody>
+              <tr class="js-jp-pages-row" hidden>
+                <th scope="row">Pages</th>
+                <td class="js-jp-pages"></td>
+              </tr>
+              <tr>
+                <th scope="row">Published on</th>
+                <td class="js-jp-published">{{ page.date | date: '%Y-%m-%d' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="jp-side-section js-jp-review-section" hidden>
+          <h3 class="jp-side-heading">Peer Review</h3>
+          <div class="jp-side-text js-jp-review"></div>
+        </div>
+
+        {%- if _license_data -%}
+        <div class="jp-side-section">
+          <h3 class="jp-side-heading">Licence</h3>
+          <p class="jp-side-text">
+            Creative Commons {{ _license_data.name | replace: ' International', '' }}
+            <a rel="license" href="{{ _license_data.url }}" target="_blank" rel="noopener" class="jp-ext-link" aria-label="External link to license information">
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            </a>
+          </p>
+        </div>
+        {%- endif -%}
+
+        <div class="jp-side-section js-jp-identifiers-section" hidden>
+          <h3 class="jp-side-heading">Identifiers</h3>
+          <ul class="jp-clean-list">
+            <li class="js-jp-doi-item">DOI: <a class="js-jp-doi-link" href="#" target="_blank" rel="noopener"></a></li>
+          </ul>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function() {
+  var root = document.querySelector('.js-jp-article');
+  if (!root) return;
+  var body = root.querySelector('.js-jp-body');
+  if (!body) return;
+
+  var scholarHolder = root.querySelector('.js-jp-scholar-meta');
+  var titleEl = root.querySelector('.js-jp-title');
+  var coverImg = root.querySelector('.js-jp-cover-img');
+
+  var ORCID_SVG = '<svg viewBox="0 0 32 32" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M32 16c0 8.837-7.163 16-16 16-8.838 0-16-7.163-16-16C0 7.162 7.162 0 16 0c8.837 0 16 7.162 16 16Z" fill="#A6CE39"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18.813 9.637h-5.45v13.9h5.474c4.555 0 7.35-3.378 7.35-6.95 0-1.635-.562-3.372-1.77-4.704-1.215-1.336-3.065-2.246-5.605-2.246ZM18.6 21.3h-2.813v-9.425H18.5c1.823 0 3.12.552 3.96 1.4.842.849 1.252 2.021 1.252 3.312 0 .784-.239 1.967-.993 2.948-.745.969-2.01 1.765-4.119 1.765Zm-10.237-11.625v13.887h2.425V9.675H8.363Zm1.212-1.025c.84 0 1.513-.689 1.513-1.513 0-.823-.673-1.512-1.513-1.512-.838 0-1.512.674-1.512 1.513 0 .823.672 1.512 1.512 1.512Z" fill="#fff"/></svg>';
+
+  function escapeHtml(str) {
+    var d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function normText(str) {
+    return (str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  // 1. Collect citation_* meta tags & preserve them for Google Scholar / Zotero
+  var citation = { authors: [] };
+  var metas = body.querySelectorAll('meta[name]');
+  for (var i = 0; i < metas.length; i++) {
+    var m = metas[i];
+    var name = (m.getAttribute('name') || '').toLowerCase();
+    var content = (m.getAttribute('content') || '').trim();
+    if (name && content) {
+      if (name === 'citation_author') {
+        citation.authors.push(content);
+      } else {
+        citation[name] = content;
+      }
+      if (document.head && !document.head.querySelector('meta[name="' + name + '"][content="' + content.replace(/"/g, '\\"') + '"]')) {
+        document.head.appendChild(m.cloneNode(true));
+      }
+    }
+    if (scholarHolder) {
+      scholarHolder.appendChild(m);
+    }
+  }
+  // Clean up any empty <p> left behind by <head><meta...></head>
+  var emptyHeads = body.querySelectorAll('head');
+  for (var eh = 0; eh < emptyHeads.length; eh++) {
+    if (emptyHeads[eh].parentNode) emptyHeads[eh].parentNode.removeChild(emptyHeads[eh]);
+  }
+
+  if (citation.citation_title && titleEl) {
+    titleEl.textContent = citation.citation_title;
+    if (coverImg) coverImg.setAttribute('alt', citation.citation_title);
+  }
+
+  // 2. Locate ## Metadata heading
+  var children = Array.prototype.slice.call(body.children);
+  var metaHeadingIdx = -1;
+  for (var c = 0; c < children.length; c++) {
+    var tag = children[c].tagName;
+    if ((tag === 'H1' || tag === 'H2' || tag === 'H3') && normText(children[c].textContent).toLowerCase() === 'metadata') {
+      metaHeadingIdx = c;
+      break;
+    }
+  }
+
+  var introNodes = [];
+  if (metaHeadingIdx > 0) {
+    for (var pre = 0; pre < metaHeadingIdx; pre++) {
+      var node = children[pre];
+      if (!node || !node.parentNode) continue;
+      var nTag = node.tagName;
+      if (nTag === 'STYLE' || nTag === 'SCRIPT') continue;
+      if (nTag === 'H1' || nTag === 'H2' || nTag === 'H3') {
+        // Duplicate paper title heading before Metadata -> remove
+        node.parentNode.removeChild(node);
+      } else if (normText(node.textContent).length > 0) {
+        introNodes.push(node);
+        node.parentNode.removeChild(node);
+      } else if (!node.querySelector('img, iframe')) {
+        node.parentNode.removeChild(node);
+      }
+    }
+  }
+
+  // 3. Parse Metadata list & optional trailing Cite blockquote
+  var metaData = {
+    authorsHTML: '',
+    institution: '',
+    emails: [],    // { target: string|null, href: string, address: string }
+    orcids: [],    // { target: string|null, url: string }
+    reviewersHTML: '',
+    reviewStatus: '',
+    volumePagesText: '',
+    volumePagesHTML: '',
+    pubDate: '',
+    keywordsHTML: '',
+    citeHTML: '',
+    extraLinks: [] // { label: string, href: string, text: string }
+  };
+
+  if (metaHeadingIdx !== -1) {
+    var metaHeading = body.querySelector('h1, h2, h3');
+    // Re-find exact metadata heading node
+    var curHeadings = body.querySelectorAll('h1, h2, h3');
+    metaHeading = null;
+    for (var mh = 0; mh < curHeadings.length; mh++) {
+      if (normText(curHeadings[mh].textContent).toLowerCase() === 'metadata') {
+        metaHeading = curHeadings[mh];
+        break;
+      }
+    }
+    if (metaHeading) {
+      var ul = metaHeading.nextElementSibling;
+      while (ul && ul.tagName === 'P' && normText(ul.textContent) === '') {
+        var emptyP = ul;
+        ul = ul.nextElementSibling;
+        emptyP.parentNode.removeChild(emptyP);
+      }
+      var trailingCiteBlockquote = null;
+      if (ul && ul.tagName === 'UL') {
+        var lis = Array.prototype.slice.call(ul.children);
+        for (var l = 0; l < lis.length; l++) {
+          var liClone = lis[l].cloneNode(true);
+          // Unwrap single <p> inside <li> if present
+          if (liClone.children.length === 1 && liClone.children[0].tagName === 'P' && normText(liClone.textContent) === normText(liClone.children[0].textContent)) {
+            liClone.innerHTML = liClone.children[0].innerHTML;
+          }
+          var label = '';
+          var valHTML = '';
+          var firstEl = liClone.firstElementChild;
+          var firstNode = liClone.firstChild;
+          while (firstNode && firstNode.nodeType === 3 && normText(firstNode.nodeValue) === '') {
+            liClone.removeChild(firstNode);
+            firstNode = liClone.firstChild;
+          }
+          // Strip leading emoji bullet like 📍 if any
+          if (firstNode && firstNode.nodeType === 3) {
+            var plainMatch = firstNode.nodeValue.match(/^([^:]{1,45}):\s*([\s\S]*)$/);
+            if (plainMatch && (!firstEl || liClone.innerHTML.indexOf(':') < liClone.innerHTML.indexOf('<'))) {
+              label = normText(plainMatch[1]);
+              firstNode.nodeValue = plainMatch[2];
+              valHTML = liClone.innerHTML.trim();
+            }
+          }
+          if (!label && firstEl && (firstEl.tagName === 'STRONG' || firstEl.tagName === 'B') && firstEl === liClone.firstChild) {
+            var rawLabel = normText(firstEl.textContent);
+            if (rawLabel.slice(-1) === ':') {
+              label = normLabel(rawLabel.slice(0, -1));
+              liClone.removeChild(firstEl);
+            } else {
+              label = normLabel(rawLabel);
+              liClone.removeChild(firstEl);
+              if (liClone.firstChild && liClone.firstChild.nodeType === 3) {
+                liClone.firstChild.nodeValue = liClone.firstChild.nodeValue.replace(/^\s*:\s*/, '');
+              }
+            }
+            valHTML = liClone.innerHTML.trim();
+          }
+
+          var lKey = label.toLowerCase();
+          if (!lKey) continue;
+
+          if (lKey === 'author' || lKey === 'authors') {
+            metaData.authorsHTML = valHTML;
+          } else if (lKey === 'institution') {
+            metaData.institution = normText(liClone.textContent);
+          } else if (lKey === 'email' || lKey.slice(-6) === ' email') {
+            var targetAuthor = lKey === 'email' ? null : label.slice(0, -6).trim();
+            var mailLink = liClone.querySelector('a[href^="mailto:"]');
+            var addr = mailLink ? mailLink.getAttribute('href').replace(/^mailto:/i, '') : normText(liClone.textContent);
+            if (addr) {
+              metaData.emails.push({ target: targetAuthor, href: 'mailto:' + addr, address: addr });
+            }
+          } else if (lKey === 'orcid' || lKey.slice(-6) === ' orcid') {
+            var targetOrcidAuthor = lKey === 'orcid' ? null : label.slice(0, -6).trim();
+            var orcidLink = liClone.querySelector('a[href]');
+            var orcidRaw = orcidLink ? orcidLink.getAttribute('href') : normText(liClone.textContent);
+            if (orcidRaw) {
+              var orcidUrl = orcidRaw.indexOf('http') === 0 ? orcidRaw : 'https://orcid.org/' + orcidRaw.replace(/^\/+/, '');
+              metaData.orcids.push({ target: targetOrcidAuthor, url: orcidUrl });
+            }
+          } else if (lKey === 'reviewed by' || lKey === 'peer reviewers' || lKey === 'peer-reviewers') {
+            metaData.reviewersHTML = valHTML.replace(/\.\s*$/, '');
+          } else if (lKey === 'peer-reviewed' || lKey === 'review status') {
+            metaData.reviewStatus = normText(liClone.textContent);
+          } else if (lKey === 'volume and page numbers') {
+            metaData.volumePagesText = normText(liClone.textContent);
+            metaData.volumePagesHTML = valHTML;
+          } else if (lKey === 'date of publication') {
+            metaData.pubDate = normText(liClone.textContent);
+          } else if (lKey === 'keywords') {
+            // Unwrap outer <em> if the entire keyword list was italicized
+            if (liClone.children.length === 1 && (liClone.children[0].tagName === 'EM' || liClone.children[0].tagName === 'I')) {
+              metaData.keywordsHTML = liClone.children[0].innerHTML.trim();
+            } else {
+              metaData.keywordsHTML = valHTML;
+            }
+          } else if (lKey === 'cite') {
+            var innerBq = liClone.querySelector('blockquote');
+            if (innerBq) {
+              metaData.citeHTML = innerBq.innerHTML.trim();
+            } else {
+              metaData.citeHTML = valHTML;
+            }
+          } else if (lKey === 'google doc' || lKey === 'compendium resources') {
+            var exLink = liClone.querySelector('a[href]');
+            if (exLink) {
+              metaData.extraLinks.push({
+                label: label,
+                href: exLink.getAttribute('href'),
+                text: normText(exLink.textContent) || label
+              });
+            }
+          }
+        }
+
+        if (!metaData.citeHTML && ul.nextElementSibling && ul.nextElementSibling.tagName === 'BLOCKQUOTE') {
+          trailingCiteBlockquote = ul.nextElementSibling;
+          metaData.citeHTML = trailingCiteBlockquote.innerHTML.trim();
+        }
+        if (trailingCiteBlockquote && trailingCiteBlockquote.parentNode) {
+          trailingCiteBlockquote.parentNode.removeChild(trailingCiteBlockquote);
+        }
+        ul.parentNode.removeChild(ul);
+      }
+      metaHeading.parentNode.removeChild(metaHeading);
+    }
+  }
+
+  function normLabel(s) {
+    return (s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  // 4. Extract Download / Live Document sections into sidebar & mobile download bar
+  var downloadItems = []; // { href, label, isPdf, isPrimaryPdf }
+  var seenUrls = {};
+
+  function isDownloadHeadingText(txt) {
+    var t = txt.toLowerCase().replace(/^[^\w]+/, '').trim();
+    return (
+      t === 'download' ||
+      t === 'download this paper' ||
+      t.indexOf('pdf (published) version') === 0 ||
+      t === 'pdf version' ||
+      t === 'get the full post-conference publication' ||
+      t.indexOf('the playground item') === 0 ||
+      t.indexOf('live version') === 0 ||
+      t.indexOf('live (plain) version') === 0 ||
+      t.indexOf('live (gaudy) version') === 0 ||
+      t.indexOf('the live document') === 0
+    );
+  }
+
+  var allHeadings = Array.prototype.slice.call(body.querySelectorAll('h1, h2, h3'));
+  var rescuedProse = [];
+  for (var hIdx = 0; hIdx < allHeadings.length; hIdx++) {
+    var hd = allHeadings[hIdx];
+    if (!hd.parentNode) continue;
+    var hdText = normText(hd.textContent);
+    if (!isDownloadHeadingText(hdText)) continue;
+
+    var cur = hd.nextElementSibling;
+    while (cur && !(/^H[1-3]$/.test(cur.tagName))) {
+      var next = cur.nextElementSibling;
+      if (cur.tagName === 'HR') {
+        cur.parentNode.removeChild(cur);
+      } else {
+        var anchors = cur.querySelectorAll('a[href]');
+        var isButtonPara = cur.querySelector('a.button') || (anchors.length === 1 && normText(cur.textContent) === normText(anchors[0].textContent));
+        if (anchors.length > 0 && isButtonPara) {
+          for (var aIdx = 0; aIdx < anchors.length; aIdx++) {
+            var href = anchors[aIdx].getAttribute('href');
+            if (!href || seenUrls[href]) continue;
+            seenUrls[href] = true;
+            var isPdf = /\.pdf($|\?)/i.test(href);
+            var cleanBtnText = normText(anchors[aIdx].textContent).replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\s📥👀📝🎬📰]+/gu, '').trim();
+            var friendlyLabel = cleanBtnText;
+            if (hdText.toLowerCase().indexOf('plain') !== -1) {
+              friendlyLabel = 'Live Doc (Plain version)';
+            } else if (hdText.toLowerCase().indexOf('gaudy') !== -1) {
+              friendlyLabel = 'Live Doc (Vaporwave version)';
+            } else if (hdText.toLowerCase().indexOf('live') !== -1 && !isPdf) {
+              friendlyLabel = 'View & Comment (Live Doc)';
+            } else if (hdText.toLowerCase().indexOf('full post-conference') !== -1) {
+              friendlyLabel = 'Download Full Proceedings PDF';
+            }
+            downloadItems.push({ href: href, label: friendlyLabel || 'Download', isPdf: isPdf });
+          }
+          cur.parentNode.removeChild(cur);
+        } else if (normText(cur.textContent).length > 0) {
+          rescuedProse.push(cur);
+          cur.parentNode.removeChild(cur);
+        } else {
+          cur.parentNode.removeChild(cur);
+        }
+      }
+      cur = next;
+    }
+    hd.parentNode.removeChild(hd);
+  }
+
+  // Fallback to citation_pdf_url if no PDF link was in a Download section
+  var hasPdfItem = false;
+  for (var d = 0; d < downloadItems.length; d++) {
+    if (downloadItems[d].isPdf) { hasPdfItem = true; break; }
+  }
+  if (!hasPdfItem && citation.citation_pdf_url) {
+    var pdfPath = citation.citation_pdf_url.replace(/^https?:\/\/(?:www\.)?llpjournal\.org/i, '');
+    downloadItems.unshift({ href: pdfPath || citation.citation_pdf_url, label: 'Download PDF', isPdf: true });
+  }
+
+  // Append extra links from Metadata (e.g. Google Doc, Compendium resources) if not already listed
+  for (var ex = 0; ex < metaData.extraLinks.length; ex++) {
+    var item = metaData.extraLinks[ex];
+    if (!seenUrls[item.href]) {
+      seenUrls[item.href] = true;
+      var lbl = item.label.toLowerCase() === 'google doc' ? 'Working Draft (Google Doc)' : item.label;
+      downloadItems.push({ href: item.href, label: lbl, isPdf: /\.pdf($|\?)/i.test(item.href) });
+    }
+  }
+
+  // Render Downloads in Sidebar & Mobile quick-bar
+  var dlSection = root.querySelector('.js-jp-downloads-section');
+  var dlContainer = root.querySelector('.js-jp-downloads');
+  var mobileDl = root.querySelector('.js-jp-mobile-downloads');
+  if (downloadItems.length > 0 && dlSection && dlContainer) {
+    var primaryPdf = null;
+    var others = [];
+    for (var di = 0; di < downloadItems.length; di++) {
+      if (!primaryPdf && downloadItems[di].isPdf) {
+        primaryPdf = downloadItems[di];
+      } else {
+        others.push(downloadItems[di]);
+      }
+    }
+    var dlHtml = '';
+    var mobileHtml = '';
+    if (primaryPdf) {
+      dlHtml += '<div class="jp-download-actions">';
+      dlHtml += '<a class="jp-btn jp-btn--primary" href="' + escapeHtml(primaryPdf.href) + '" download><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>';
+      dlHtml += '<a class="jp-btn jp-btn--outline" href="' + escapeHtml(primaryPdf.href) + '" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> View PDF</a>';
+      dlHtml += '</div>';
+
+      mobileHtml += '<div class="jp-mobile-downloads__inner">';
+      mobileHtml += '<a class="jp-btn jp-btn--primary" href="' + escapeHtml(primaryPdf.href) + '" download><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>';
+      mobileHtml += '<a class="jp-btn jp-btn--outline" href="' + escapeHtml(primaryPdf.href) + '" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> View PDF</a>';
+      for (var mo = 0; mo < others.length; mo++) {
+        mobileHtml += '<a class="jp-btn jp-btn--subtle" href="' + escapeHtml(others[mo].href) + '" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ' + escapeHtml(others[mo].label) + '</a>';
+      }
+      mobileHtml += '</div>';
+    }
+    if (others.length > 0) {
+      dlHtml += '<ul class="jp-clean-list jp-secondary-downloads">';
+      for (var oi = 0; oi < others.length; oi++) {
+        var iconCls = others[oi].isPdf ? 'far fa-file-pdf' : 'fas fa-external-link-alt';
+        dlHtml += '<li><a href="' + escapeHtml(others[oi].href) + '" target="_blank" rel="noopener"><i class="' + iconCls + '" aria-hidden="true"></i> ' + escapeHtml(others[oi].label) + '</a></li>';
+      }
+      dlHtml += '</ul>';
+      if (!primaryPdf) {
+        mobileHtml += '<div class="jp-mobile-downloads__inner">';
+        for (var oi2 = 0; oi2 < others.length; oi2++) {
+          mobileHtml += '<a class="jp-btn jp-btn--primary" href="' + escapeHtml(others[oi2].href) + '" target="_blank" rel="noopener">' + escapeHtml(others[oi2].label) + '</a>';
+        }
+        mobileHtml += '</div>';
+      }
+    }
+    dlContainer.innerHTML = dlHtml;
+    dlSection.hidden = false;
+    if (mobileDl && mobileHtml) {
+      mobileDl.innerHTML = mobileHtml;
+      mobileDl.hidden = false;
+    }
+  }
+
+  // 5. Render Authors in Sidebar
+  function splitAuthorsHTML(html) {
+    var wrapper = document.createElement('div');
+    wrapper.innerHTML = html;
+    var parts = [];
+    var current = '';
+    var nodes = Array.prototype.slice.call(wrapper.childNodes);
+    for (var n = 0; n < nodes.length; n++) {
+      var nd = nodes[n];
+      if (nd.nodeType === 3) {
+        var chunks = nd.nodeValue.split(/(?:\s*,\s*(?:and\s+|&\s*)?|\s+and\s+|\s+&\s+)/i);
+        for (var k = 0; k < chunks.length; k++) {
+          if (k > 0) {
+            if (normText(stripTags(current))) parts.push(current.trim());
+            current = '';
+          }
+          current += escapeHtml(chunks[k]);
+        }
+      } else if (nd.nodeType === 1) {
+        current += nd.outerHTML;
+      }
+    }
+    if (normText(stripTags(current))) parts.push(current.trim());
+    return parts;
+  }
+
+  function stripTags(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return d.textContent || '';
+  }
+
+  var authorsSection = root.querySelector('.js-jp-authors-section');
+  var authorsHeading = root.querySelector('.js-jp-authors-heading');
+  var authorsList = root.querySelector('.js-jp-authors');
+  var authorEntries = [];
+  if (metaData.authorsHTML) {
+    authorEntries = splitAuthorsHTML(metaData.authorsHTML);
+  } else if (citation.authors.length > 0) {
+    for (var ca = 0; ca < citation.authors.length; ca++) {
+      authorEntries.push(escapeHtml(citation.authors[ca]));
+    }
+  }
+
+  if (authorEntries.length > 0 && authorsSection && authorsList) {
+    authorsHeading.textContent = authorEntries.length === 1 ? 'Author' : 'Authors';
+    var aHtml = '';
+    for (var ai = 0; ai < authorEntries.length; ai++) {
+      var entryHTML = authorEntries[ai].replace(/\.\s*$/, '');
+      var plainName = normText(stripTags(entryHTML)).toLowerCase();
+      var badges = '';
+
+      // Match email
+      for (var em = 0; em < metaData.emails.length; em++) {
+        var eObj = metaData.emails[em];
+        if ((!eObj.target && ai === 0) || (eObj.target && plainName.indexOf(eObj.target.toLowerCase()) !== -1)) {
+          badges += ' <a class="jp-author-badge" href="' + escapeHtml(eObj.href) + '" title="Email ' + escapeHtml(stripTags(entryHTML)) + '"><i class="far fa-envelope" aria-hidden="true"></i><span class="sr-only">Email</span></a>';
+        }
+      }
+      // Match ORCID
+      for (var or = 0; or < metaData.orcids.length; or++) {
+        var oObj = metaData.orcids[or];
+        if ((!oObj.target && ai === 0) || (oObj.target && plainName.indexOf(oObj.target.toLowerCase()) !== -1)) {
+          badges += ' <a class="jp-author-badge jp-orcid-badge" href="' + escapeHtml(oObj.url) + '" target="_blank" rel="noopener" title="ORCID profile">' + ORCID_SVG + '<span class="sr-only">ORCID</span></a>';
+        }
+      }
+
+      aHtml += '<li class="jp-author-item">';
+      aHtml += '<div class="jp-author-name"><strong>' + entryHTML + '</strong>' + badges + '</div>';
+      if (metaData.institution && authorEntries.length === 1) {
+        aHtml += '<div class="jp-author-affil">' + escapeHtml(metaData.institution) + '</div>';
+      }
+      aHtml += '</li>';
+    }
+    if (metaData.institution && authorEntries.length > 1) {
+      aHtml += '<li class="jp-author-affil">' + escapeHtml(metaData.institution) + '</li>';
+    }
+    authorsList.innerHTML = aHtml;
+    authorsSection.hidden = false;
+  }
+
+  // 6. DOI, Share URL, Issue, Pages, Published Date
+  var doiUrl = '';
+  if (citation.citation_doi) {
+    doiUrl = citation.citation_doi.indexOf('http') === 0 ? citation.citation_doi : 'https://doi.org/' + citation.citation_doi;
+  } else if (metaData.citeHTML) {
+    var doiMatch = metaData.citeHTML.match(/https?:\/\/(?:dx\.)?doi\.org\/[^\s"<>)']+/i);
+    if (doiMatch) {
+      doiUrl = doiMatch[0].replace(/[.,;]+$/, '');
+    }
+  }
+
+  var shareInput = root.querySelector('.js-jp-share-input');
+  if (doiUrl) {
+    var idSection = root.querySelector('.js-jp-identifiers-section');
+    var doiLink = root.querySelector('.js-jp-doi-link');
+    if (idSection && doiLink) {
+      doiLink.href = doiUrl;
+      doiLink.textContent = doiUrl;
+      idSection.hidden = false;
+    }
+    if (shareInput) {
+      shareInput.value = doiUrl;
+    }
+  }
+
+  // Issue / Volume
+  var issueSection = root.querySelector('.js-jp-issue-section');
+  var issueEl = root.querySelector('.js-jp-issue');
+  var volStr = citation.citation_volume || '';
+  var pubYear = root.getAttribute('data-pub-year') || '';
+  if (!volStr && metaData.volumePagesText) {
+    var vm = metaData.volumePagesText.match(/^(\d+)\b/);
+    if (vm) volStr = vm[1];
+    else volStr = metaData.volumePagesText.replace(/\s*\(pp?\.?[^)]+\)\s*$/i, '').trim();
+  }
+  if (!volStr) {
+    volStr = root.getAttribute('data-tag-volume') || '';
+  }
+  if (volStr && issueSection && issueEl) {
+    var issueHref = root.getAttribute('data-volumes-url') || '/2018/02/01/volume-archives.html';
+    var issueLabel = '';
+    if (/^\d+$/.test(volStr)) {
+      issueLabel = 'Volume ' + volStr + (pubYear ? ' \u2022 ' + pubYear : '');
+    } else {
+      issueLabel = volStr;
+      if (volStr.toLowerCase().indexOf('ludic you love') !== -1) {
+        issueHref = '/2026/07/01/llp-special-edition-the-ludic-you-love.html';
+      } else if (volStr.toLowerCase().indexOf('llpx 2025') !== -1) {
+        issueHref = '/2025/12/01/llpx-symposium-pcp.html';
+      }
+    }
+    issueEl.innerHTML = '<a href="' + escapeHtml(issueHref) + '">' + escapeHtml(issueLabel) + '</a>';
+    issueSection.hidden = false;
+  }
+
+  // Pages
+  var pagesStr = citation.citation_pages || '';
+  if (!pagesStr && citation.citation_firstpage) {
+    pagesStr = citation.citation_firstpage + (citation.citation_lastpage ? '\u2013' + citation.citation_lastpage : '');
+  }
+  if (!pagesStr && metaData.volumePagesText) {
+    var pm = metaData.volumePagesText.match(/(?:pp?\.?\s*)(\d+\s*[\u2013-]\s*\d+|\d+)/i);
+    if (pm) pagesStr = pm[1];
+  }
+  if (!pagesStr && metaData.citeHTML) {
+    var cm = stripTags(metaData.citeHTML).match(/,\s*(\d+\s*[\u2013-]\s*\d+)\s*[.]/);
+    if (cm) pagesStr = cm[1];
+  }
+  if (pagesStr) {
+    pagesStr = pagesStr.replace(/\s*-\s*/g, '\u2013');
+    var pagesRow = root.querySelector('.js-jp-pages-row');
+    var pagesCell = root.querySelector('.js-jp-pages');
+    if (pagesRow && pagesCell) {
+      pagesCell.textContent = pagesStr;
+      pagesRow.hidden = false;
+    }
+  }
+
+  // Published date
+  var rawDate = metaData.pubDate || citation.citation_publication_date || root.getAttribute('data-pub-date') || '';
+  var pubCell = root.querySelector('.js-jp-published');
+  if (rawDate && pubCell) {
+    pubCell.textContent = rawDate.replace(/\//g, '-');
+  }
+
+  // 7. Peer Review
+  var reviewSection = root.querySelector('.js-jp-review-section');
+  var reviewEl = root.querySelector('.js-jp-review');
+  if (reviewSection && reviewEl) {
+    var statusLow = (metaData.reviewStatus || '').toLowerCase();
+    var isExplicitNo = statusLow.indexOf('❌') !== -1 || statusLow === 'no' || statusLow === 'false';
+    if (metaData.reviewersHTML || (!isExplicitNo && (statusLow.indexOf('✅') !== -1 || statusLow.indexOf('peer') !== -1))) {
+      var revHtml = '<p class="jp-peer-badge"><i class="fas fa-check-circle jp-peer-icon jp-peer-icon--yes" aria-hidden="true"></i> This work has been open peer reviewed.</p>';
+      if (metaData.reviewersHTML) {
+        revHtml += '<p class="jp-reviewers-line"><span class="jp-muted-label">Reviewed by:</span> ' + metaData.reviewersHTML + '</p>';
+      }
+      reviewEl.innerHTML = revHtml;
+      reviewSection.hidden = false;
+    } else if (isExplicitNo) {
+      reviewEl.innerHTML = '<p class="jp-peer-badge"><i class="fas fa-info-circle jp-peer-icon" aria-hidden="true"></i> Editorially reviewed</p>';
+      reviewSection.hidden = false;
+    }
+  }
+
+  // 8. Left Main Card: Abstract, Rescued Prose, Heading Normalization, Keywords, How to Cite & Dividers
+  var hasAbstractHeading = false;
+  var bodyHeadings = body.querySelectorAll('h1, h2, h3');
+  for (var bh = 0; bh < bodyHeadings.length; bh++) {
+    var bText = normText(bodyHeadings[bh].textContent);
+    var bLow = bText.toLowerCase();
+    if (bLow === 'abstract' || bLow === 'overview') {
+      hasAbstractHeading = true;
+    }
+    if (bText === 'KEY POINTS' || bLow === 'key points' || bLow === '🔑 key points') {
+      bodyHeadings[bh].textContent = 'Key Points';
+    } else if (bText === 'TWEET' || bLow === 'tweet synopsis') {
+      bodyHeadings[bh].textContent = 'Tweet Synopsis';
+    }
+  }
+
+  if (!hasAbstractHeading) {
+    if (introNodes.length > 0) {
+      var frag = document.createDocumentFragment();
+      var absH2 = document.createElement('h2');
+      absH2.id = 'abstract';
+      absH2.textContent = 'Abstract';
+      frag.appendChild(absH2);
+      for (var inIdx = 0; inIdx < introNodes.length; inIdx++) {
+        frag.appendChild(introNodes[inIdx]);
+      }
+      body.insertBefore(frag, body.firstChild);
+    } else if (citation.citation_abstract) {
+      var probe = normText(citation.citation_abstract).slice(0, 55).toLowerCase();
+      if (normText(body.textContent).toLowerCase().indexOf(probe) === -1) {
+        var absFrag = document.createDocumentFragment();
+        var absH = document.createElement('h2');
+        absH.id = 'abstract';
+        absH.textContent = 'Abstract';
+        var absP = document.createElement('p');
+        absP.textContent = citation.citation_abstract;
+        absFrag.appendChild(absH);
+        absFrag.appendChild(absP);
+        body.insertBefore(absFrag, body.firstChild);
+      }
+    }
+  } else if (introNodes.length > 0) {
+    var introFrag = document.createDocumentFragment();
+    for (var i2 = 0; i2 < introNodes.length; i2++) {
+      introFrag.appendChild(introNodes[i2]);
+    }
+    body.insertBefore(introFrag, body.firstChild);
+  }
+
+  if (rescuedProse.length > 0) {
+    for (var rp = 0; rp < rescuedProse.length; rp++) {
+      body.appendChild(rescuedProse[rp]);
+    }
+  }
+
+  // Insert Keywords and How to Cite before References (if present), otherwise at end of body
+  var refsHeading = null;
+  var remHeadings = body.querySelectorAll('h1, h2');
+  for (var rh = 0; rh < remHeadings.length; rh++) {
+    if (normText(remHeadings[rh].textContent).toLowerCase() === 'references') {
+      refsHeading = remHeadings[rh];
+      break;
+    }
+  }
+
+  function appendBeforeRefs(el) {
+    if (refsHeading && refsHeading.parentNode === body) {
+      body.insertBefore(el, refsHeading);
+    } else {
+      body.appendChild(el);
+    }
+  }
+
+  if (metaData.keywordsHTML) {
+    var kwH2 = document.createElement('h2');
+    kwH2.id = 'keywords';
+    kwH2.textContent = 'Keywords';
+    var kwP = document.createElement('p');
+    kwP.className = 'jp-keywords';
+    kwP.innerHTML = metaData.keywordsHTML;
+    appendBeforeRefs(kwH2);
+    appendBeforeRefs(kwP);
+  }
+
+  if (metaData.citeHTML) {
+    var citeH2 = document.createElement('h2');
+    citeH2.id = 'how-to-cite';
+    citeH2.textContent = 'How to Cite';
+    var citeDiv = document.createElement('div');
+    citeDiv.id = 'article_how_to_cite';
+    citeDiv.className = 'jp-how-to-cite';
+    // Auto-link bare DOI URLs if not already inside an <a>
+    var tmpCite = document.createElement('div');
+    tmpCite.innerHTML = metaData.citeHTML;
+    if (!tmpCite.querySelector('a[href*="doi.org"]')) {
+      tmpCite.innerHTML = tmpCite.innerHTML.replace(/(https?:\/\/(?:dx\.)?doi\.org\/[^\s<]+)/gi, '<a href="$1">$1</a>');
+    }
+    if (tmpCite.children.length === 1 && tmpCite.children[0].tagName === 'P') {
+      citeDiv.innerHTML = tmpCite.innerHTML;
+    } else {
+      citeDiv.innerHTML = '<p>' + tmpCite.innerHTML + '</p>';
+    }
+    appendBeforeRefs(citeH2);
+    appendBeforeRefs(citeDiv);
+  }
+
+  // Insert clean horizontal dividers before every top-level section heading (after the first)
+  var topChildren = Array.prototype.slice.call(body.children);
+  var seenFirstSection = false;
+  for (var tc = 0; tc < topChildren.length; tc++) {
+    var el = topChildren[tc];
+    if (el.tagName === 'H1' || el.tagName === 'H2') {
+      if (seenFirstSection) {
+        var div = document.createElement('div');
+        div.className = 'jp-divider';
+        body.insertBefore(div, el);
+      }
+      seenFirstSection = true;
+    }
+  }
+
+  // 9. Share copy button handler
+  var shareBtn = root.querySelector('.js-jp-share-btn');
+  var shareLabel = root.querySelector('.js-jp-share-label');
+  if (shareBtn && shareInput) {
+    shareBtn.addEventListener('click', function() {
+      var val = shareInput.value;
+      var done = function() {
+        if (shareLabel) {
+          shareLabel.textContent = 'Copied!';
+          setTimeout(function() { shareLabel.textContent = 'Copy'; }, 1800);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function() {
+          shareInput.select();
+          document.execCommand('copy');
+          done();
+        });
+      } else {
+        shareInput.select();
+        document.execCommand('copy');
+        done();
+      }
+    });
+  }
+})();
+</script>

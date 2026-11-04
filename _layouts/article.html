@@ -3,6 +3,21 @@ layout: page
 type: article
 ---
 
+{%- assign _is_journal_article = false -%}
+{%- if page.journal_article == true -%}
+  {%- assign _is_journal_article = true -%}
+{%- elsif page.journal_article != false -%}
+  {%- if page.content contains 'citation_title' or page.content contains '## Metadata' or page.content contains '## metadata' -%}
+    {%- assign _is_journal_article = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if _is_journal_article -%}
+<div class="layout--article layout--journal-article">
+  {%- include article/top/custom.html -%}
+  {%- include journal-article.html -%}
+</div>
+{%- else -%}
 {%- include snippets/assign.html
   target = site.data.variables.default.page.sharing
   source0=layout.sharing source1=page.sharing -%}
@@ -23,6 +38,7 @@ type: article
   </div>
 
 </div>
+{%- endif -%}
 
 <script>
   {%- include scripts/article.js -%}

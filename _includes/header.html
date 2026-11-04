@@ -15,8 +15,12 @@
             <a title="{%- if site.description -%}{{ site.description }}{%- endif -%}" href="{{ __return }}">{{ site.title }}</a>
           {%- endif -%}
         </div>
+        <button type="button" class="button button--secondary button--circle theme-toggle theme-toggle--mobile js-theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light/dark mode">
+          <i class="fas fa-sun theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"></i>
+          <i class="fas fa-moon theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"></i>
+        </button>
         {%- if site.search.provider -%}
-          <button class="button button--secondary button--circle search-button js-search-toggle"><i class="fas fa-search"></i></button>
+          <button class="button button--secondary button--circle search-button js-search-toggle" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
         {%- endif -%}
       </div>
       {%- if site.data.navigation.header -%}
@@ -34,8 +38,14 @@
               <li class="navigation__item"><a href="{{ _nav_url }}">{%- if _item.title -%}{{ _item.title }}{%- else -%}{{ __return }}{%- endif -%}</a></li>
             {%- endif -%}
           {%- endfor -%}
+          <li class="navigation__theme-item">
+            <button type="button" class="button button--secondary button--circle theme-toggle js-theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light/dark mode">
+              <i class="fas fa-sun theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"></i>
+              <i class="fas fa-moon theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"></i>
+            </button>
+          </li>
           {%- if site.search.provider -%}
-            <li><button class="button button--secondary button--circle search-button js-search-toggle"><i class="fas fa-search"></i></button></li>
+            <li><button class="button button--secondary button--circle search-button js-search-toggle" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button></li>
           {%- endif -%}
         </ul>
       </nav>

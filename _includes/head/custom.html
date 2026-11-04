@@ -1,3 +1,39 @@
 <!-- start custom head snippets -->
+<script>
+  (function() {
+    var STORAGE_KEY = 'llp-theme';
+    function getPreferredTheme() {
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') {
+          return saved;
+        }
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      return 'light';
+    }
+    var initialTheme = getPreferredTheme();
+    document.documentElement.setAttribute('data-theme', initialTheme);
 
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function(e) {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'light' || saved === 'dark') {
+            return;
+          }
+        } catch (err) {}
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) {
+        mq.addEventListener('change', onChange);
+      } else if (mq.addListener) {
+        mq.addListener(onChange);
+      }
+    }
+  })();
+</script>
 <!-- end custom head snippets -->
