@@ -116,6 +116,20 @@
               <i class="far fa-copy" aria-hidden="true"></i> <span class="js-jp-share-label">Copy</span>
             </button>
           </div>
+          <div class="jp-cite-wrap">
+            <button type="button" class="jp-btn jp-btn--outline jp-cite-trigger js-jp-cite-toggle" aria-expanded="false" aria-controls="jp-cite-panel">
+              <i class="fas fa-quote-right" aria-hidden="true"></i> Cite this paper
+            </button>
+            <div id="jp-cite-panel" class="jp-cite-panel js-jp-cite-panel" hidden>
+              <div class="jp-cite-panel__header">
+                <span class="jp-cite-panel__badge">APA</span>
+                <button type="button" class="jp-cite-panel__copy js-jp-cite-copy" aria-label="Copy APA citation">
+                  <i class="far fa-copy" aria-hidden="true"></i> <span class="js-jp-cite-copy-label">Copy citation</span>
+                </button>
+              </div>
+              <div class="jp-cite-panel__text js-jp-cite-text"></div>
+            </div>
+          </div>
         </div>
 
         <div class="jp-side-section js-jp-authors-section" hidden>
@@ -817,24 +831,121 @@
     appendBeforeRefs(kwP);
   }
 
+  // Build clean APA-formatted citation (using explicit Metadata Cite when present, or generating APA 7th ed. fallback)
+  function toInitials(givenStr) {
+    var parts = normText(givenStr).split(/[\s-]+/);
+    var out = [];
+    for (var p = 0; p < parts.length; p++) {
+      var ch = parts[p].charAt(0);
+      if (ch) out.push(ch.toUpperCase() + '.');
+    }
+    return out.join(' ');
+  }
+
+  function formatApaAuthor(rawName) {
+    var clean = normText(rawName).replace(/\.\s*$/, '');
+    if (!clean) return '';
+    if (clean.indexOf(',') !== -1) {
+      var segs = clean.split(',');
+      var surname = normText(segs[0]);
+      var given = normText(segs.slice(1).join(' '));
+      if (/^[A-Z]\.(?:\s*[A-Z]\.)*$/.test(given + '.')) return surname + ', ' + given + (given.slice(-1) === '.' ? '' : '.');
+      var inits = toInitials(given);
+      return inits ? (surname + ', ' + inits) : surname;
+    }
+    var words = clean.split(/\s+/);
+    if (words.length === 1) return words[0];
+    var particles = { 'de': 1, 'van': 1, 'der': 1, 'von': 1, 'del': 1, 'la': 1, 'al': 1, 'bin': 1 };
+    var splitIdx = words.length - 1;
+    while (splitIdx > 1 && particles[words[splitIdx - 1].toLowerCase()]) {
+      splitIdx--;
+    }
+    var fam = words.slice(splitIdx).join(' ');
+    var giv = words.slice(0, splitIdx).join(' ');
+    var ini = toInitials(giv);
+    return ini ? (fam + ', ' + ini) : clean;
+  }
+
+  function buildFallbackApaHTML() {
+    var rawAuthors = [];
+    if (citation.authors && citation.authors.length > 0) {
+      rawAuthors = citation.authors.slice();
+    } else if (authorEntries.length > 0) {
+      for (var ae = 0; ae < authorEntries.length; ae++) {
+        rawAuthors.push(stripTags(authorEntries[ae]));
+      }
+    }
+    var formattedAuthors = [];
+    for (var fa = 0; fa < rawAuthors.length; fa++) {
+      var fn = formatApaAuthor(rawAuthors[fa]);
+      if (fn) formattedAuthors.push(escapeHtml(fn));
+    }
+    var authorPart = '';
+    if (formattedAuthors.length === 1) {
+      authorPart = formattedAuthors[0];
+    } else if (formattedAuthors.length === 2) {
+      authorPart = formattedAuthors[0] + ', &amp; ' + formattedAuthors[1];
+    } else if (formattedAuthors.length > 2) {
+      authorPart = formattedAuthors.slice(0, -1).join(', ') + ', &amp; ' + formattedAuthors[formattedAuthors.length - 1];
+    }
+
+    var yr = pubYear || (rawDate ? rawDate.slice(0, 4) : '') || 'n.d.';
+    var rawTitle = titleEl ? normText(titleEl.textContent) : '';
+    var titlePart = escapeHtml(rawTitle);
+    if (titlePart && !/[.?!]$/.test(rawTitle)) {
+      titlePart += '.';
+    }
+
+    var journalPart = '<em>Ludic Language Pedagogy</em>';
+    if (volStr) {
+      if (/^\d+$/.test(volStr)) {
+        journalPart += ', <em>' + escapeHtml(volStr) + '</em>';
+      } else {
+        journalPart += ', ' + escapeHtml(volStr);
+      }
+    }
+    if (pagesStr) {
+      journalPart += ', ' + escapeHtml(pagesStr);
+    }
+    journalPart += '.';
+
+    var linkUrl = doiUrl || root.getAttribute('data-share-url') || '';
+    var linkPart = linkUrl ? ' <a href="' + escapeHtml(linkUrl) + '">' + escapeHtml(linkUrl) + '</a>' : '';
+
+    return (authorPart ? authorPart + ' ' : '') + '(' + escapeHtml(yr) + '). ' + (titlePart ? titlePart + ' ' : '') + journalPart + linkPart;
+  }
+
+  var apaCiteHTML = '';
   if (metaData.citeHTML) {
+    var tmpCite = document.createElement('div');
+    tmpCite.innerHTML = metaData.citeHTML;
+    while (tmpCite.children.length === 1 && (tmpCite.children[0].tagName === 'P' || tmpCite.children[0].tagName === 'BLOCKQUOTE')) {
+      tmpCite.innerHTML = tmpCite.children[0].innerHTML;
+    }
+    var citeAnchors = tmpCite.querySelectorAll('a');
+    for (var caIdx = 0; caIdx < citeAnchors.length; caIdx++) {
+      citeAnchors[caIdx].textContent = normText(citeAnchors[caIdx].textContent);
+    }
+    if (!tmpCite.querySelector('a[href*="doi.org"]')) {
+      tmpCite.innerHTML = tmpCite.innerHTML.replace(/(https?:\/\/(?:dx\.)?doi\.org\/[^\s<]+)/gi, '<a href="$1">$1</a>');
+    }
+    apaCiteHTML = tmpCite.innerHTML.trim();
+  } else {
+    apaCiteHTML = buildFallbackApaHTML();
+  }
+
+  var apaPlainHolder = document.createElement('div');
+  apaPlainHolder.innerHTML = apaCiteHTML;
+  var apaCitePlain = normText(apaPlainHolder.textContent);
+
+  if (apaCiteHTML) {
     var citeH2 = document.createElement('h2');
     citeH2.id = 'how-to-cite';
     citeH2.textContent = 'How to Cite';
     var citeDiv = document.createElement('div');
     citeDiv.id = 'article_how_to_cite';
     citeDiv.className = 'jp-how-to-cite';
-    // Auto-link bare DOI URLs if not already inside an <a>
-    var tmpCite = document.createElement('div');
-    tmpCite.innerHTML = metaData.citeHTML;
-    if (!tmpCite.querySelector('a[href*="doi.org"]')) {
-      tmpCite.innerHTML = tmpCite.innerHTML.replace(/(https?:\/\/(?:dx\.)?doi\.org\/[^\s<]+)/gi, '<a href="$1">$1</a>');
-    }
-    if (tmpCite.children.length === 1 && tmpCite.children[0].tagName === 'P') {
-      citeDiv.innerHTML = tmpCite.innerHTML;
-    } else {
-      citeDiv.innerHTML = '<p>' + tmpCite.innerHTML + '</p>';
-    }
+    citeDiv.innerHTML = '<p>' + apaCiteHTML + '</p>';
     appendBeforeRefs(citeH2);
     appendBeforeRefs(citeDiv);
   }
@@ -854,7 +965,20 @@
     }
   }
 
-  // 9. Share copy button handler
+  // 9. Share copy button & "Cite this paper" APA panel handlers
+  function copyTextFallback(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (onDone) onDone();
+  }
+
   var shareBtn = root.querySelector('.js-jp-share-btn');
   var shareLabel = root.querySelector('.js-jp-share-label');
   if (shareBtn && shareInput) {
@@ -868,14 +992,63 @@
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(done, function() {
-          shareInput.select();
-          document.execCommand('copy');
-          done();
+          copyTextFallback(val, done);
         });
       } else {
-        shareInput.select();
-        document.execCommand('copy');
-        done();
+        copyTextFallback(val, done);
+      }
+    });
+  }
+
+  var citeToggleBtn = root.querySelector('.js-jp-cite-toggle');
+  var citePanel = root.querySelector('.js-jp-cite-panel');
+  var citeTextEl = root.querySelector('.js-jp-cite-text');
+  var citeCopyBtn = root.querySelector('.js-jp-cite-copy');
+  var citeCopyLabel = root.querySelector('.js-jp-cite-copy-label');
+
+  if (citeTextEl && apaCiteHTML) {
+    citeTextEl.innerHTML = apaCiteHTML;
+  }
+
+  if (citeToggleBtn && citePanel) {
+    citeToggleBtn.addEventListener('click', function() {
+      var willOpen = citePanel.hidden;
+      citePanel.hidden = !willOpen;
+      citeToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      citeToggleBtn.classList.toggle('is-open', willOpen);
+    });
+  }
+
+  if (citeCopyBtn) {
+    citeCopyBtn.addEventListener('click', function() {
+      var done = function() {
+        if (citeCopyLabel) {
+          citeCopyLabel.textContent = 'Copied!';
+          setTimeout(function() { citeCopyLabel.textContent = 'Copy citation'; }, 1800);
+        }
+      };
+      if (navigator.clipboard && window.ClipboardItem && window.Blob) {
+        try {
+          var clipItem = new ClipboardItem({
+            'text/plain': new Blob([apaCitePlain], { type: 'text/plain' }),
+            'text/html': new Blob(['<span>' + apaCiteHTML + '</span>'], { type: 'text/html' })
+          });
+          navigator.clipboard.write([clipItem]).then(done, function() {
+            if (navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(apaCitePlain).then(done, function() { copyTextFallback(apaCitePlain, done); });
+            } else {
+              copyTextFallback(apaCitePlain, done);
+            }
+          });
+          return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(apaCitePlain).then(done, function() {
+          copyTextFallback(apaCitePlain, done);
+        });
+      } else {
+        copyTextFallback(apaCitePlain, done);
       }
     });
   }

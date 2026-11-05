@@ -14,7 +14,9 @@
   --llp-chrome-bg: #f7f8fc;
   --llp-text-strong: #11141a;
   --llp-text: #262a33;
-  --llp-nav-text: #323744;
+  --llp-nav-heading: #1c2028;
+  --llp-nav-text: #444956;
+  --llp-nav-text-hover: #11141a;
   --llp-text-muted: #505666;
   --llp-accent: #743598;
   --llp-accent-hover: #562374;
@@ -38,7 +40,9 @@
   --llp-chrome-bg: #1a1a20;
   --llp-text-strong: #f3f4f6;
   --llp-text: #dcdde4;
-  --llp-nav-text: #c6c9d6;
+  --llp-nav-heading: #eef0f5;
+  --llp-nav-text: #c4c8d4;
+  --llp-nav-text-hover: #ffffff;
   --llp-text-muted: #9ca0b0;
   --llp-accent: #b57ae0;
   --llp-accent-hover: #cb9bf0;
@@ -173,23 +177,28 @@ h6 {
   background-color: var(--llp-journal-canvas);
 }
 
-a:not(.button):not(.jp-btn) {
+/* Low-specificity base link color (avoid :not(.button) here because Sass @extend
+   expands .button -> .swiper__button and inflates specificity above nav/TOC links) */
+a {
   @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
 }
 
-/* Header & Top Navigation */
+/* Header & Top Navigation (dark grey in light mode, light grey in dark mode) */
 .header:not(.header--dark):not(.header--light) {
   background: var(--llp-chrome-bg);
   border-bottom: 1px solid var(--llp-border-subtle);
   a {
     font-weight: 600;
-    @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+    @include llp-link-colors(var(--llp-nav-text), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
+  }
+  .header__brand > a {
+    @include llp-link-colors(var(--llp-nav-heading), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
   }
 }
 
 .navigation__item--active {
   a {
-    @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+    @include llp-link-colors(var(--llp-nav-text-hover), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
   }
   &::after {
     border-bottom-color: var(--llp-accent);
@@ -206,10 +215,10 @@ a:not(.button):not(.jp-btn) {
 .sidebar-button {
   border: 1px solid var(--llp-border);
   box-shadow: var(--llp-card-shadow);
-  @include llp-clickable(var(--llp-text-strong), var(--llp-surface), var(--llp-accent), var(--llp-surface-2));
+  @include llp-clickable(var(--llp-nav-heading), var(--llp-surface), var(--llp-nav-text-hover), var(--llp-surface-2));
 }
 
-/* Right Aside TOC & Left Sidebar Navigator TOC */
+/* Right Aside TOC & Left Sidebar Navigator TOC (dark grey in light mode, light grey in dark mode) */
 .page__aside,
 .toc-aside {
   color: var(--llp-nav-text);
@@ -225,40 +234,41 @@ ul.toc {
   .toc-h6 {
     color: var(--llp-nav-text);
     a {
-      @include llp-link-colors(var(--llp-nav-text), var(--llp-accent), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
     &.active a {
       font-weight: 700;
-      @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text-hover), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
   .toc-h1 {
-    color: var(--llp-text-strong);
+    color: var(--llp-nav-heading);
     border-bottom-color: var(--llp-border-subtle);
     a {
-      @include llp-link-colors(var(--llp-text-strong), var(--llp-accent), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-heading), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
     &.active a {
-      @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text-hover), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
   .toc-h6 {
     color: var(--llp-text-muted);
     a {
-      @include llp-link-colors(var(--llp-text-muted), var(--llp-accent), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-text-muted), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
     &.active a {
-      @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text-hover), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
 }
 
+.page__sidebar ul.toc--navigator,
 ul.toc--navigator {
   color: var(--llp-nav-text);
   .toc-h1 {
-    color: var(--llp-text-strong);
+    color: var(--llp-nav-heading);
     a {
-      @include llp-link-colors(var(--llp-text-strong), var(--llp-accent), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-heading), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
   .toc-h2,
@@ -266,7 +276,7 @@ ul.toc--navigator {
   .toc-h4 {
     color: var(--llp-nav-text);
     a {
-      @include llp-link-colors(var(--llp-nav-text), var(--llp-accent), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
   & > li.active,
@@ -276,7 +286,7 @@ ul.toc--navigator {
   .toc-h4.active {
     a {
       border-left-color: var(--llp-accent);
-      @include llp-link-colors(var(--llp-accent), var(--llp-accent-hover), var(--llp-accent-hover));
+      @include llp-link-colors(var(--llp-nav-text-hover), var(--llp-nav-text-hover), var(--llp-nav-text-hover));
     }
   }
 }
@@ -942,6 +952,80 @@ a > .card__header {
   transition: background-color 0.18s ease;
   &:hover, &:focus {
     background-color: var(--llp-accent-solid-hover);
+  }
+}
+
+/* Cite This Paper Widget (next to Share) */
+.jp-cite-wrap {
+  margin-top: 0.6rem;
+}
+
+.jp-cite-trigger {
+  width: 100%;
+  &.is-open {
+    background-color: var(--llp-surface-2);
+    border-color: var(--llp-accent);
+  }
+}
+
+.jp-cite-panel {
+  margin-top: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  background-color: var(--llp-surface-2);
+  border: 1px solid var(--llp-border);
+  border-radius: 8px;
+}
+
+.jp-cite-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.jp-cite-panel__badge {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--llp-text-strong);
+  background-color: var(--llp-surface);
+  border: 1px solid var(--llp-border);
+  border-radius: 5px;
+}
+
+.jp-cite-panel__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--llp-accent);
+  background-color: var(--llp-surface);
+  border: 1px solid var(--llp-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  &:hover,
+  &:focus {
+    color: var(--llp-accent-hover);
+    border-color: var(--llp-accent);
+  }
+}
+
+.jp-cite-panel__text {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--llp-text);
+  padding-left: 1.15rem;
+  text-indent: -1.15rem;
+  overflow-wrap: anywhere;
+  a {
+    text-indent: 0;
   }
 }
 
