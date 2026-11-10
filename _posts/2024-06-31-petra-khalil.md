@@ -34,7 +34,7 @@ Email: [petra [at] italianoconpetra.com](mailto:petra@italianoconpetra.com)
 
 ## 👨‍🏫 Profile
 
-Petra Khalil is a certified (DITALS I, DITALS II) teacher of Italian as a second and foreign language with 11 years of experience. She has a Bachelor’s degree in Languages, Cultures, Literatures and Translation from Università degli Studi di Roma La Sapienza, and a Master’s degree in Teaching Italian as a Second Language from Università degli Studi Roma Tre. She is working on the creation of an educational offer that includes Italian L2/FL courses based on traditional Italian games, tabletop role-playing games, board games and videogames.
+Petra Khalil is a certified (DITALS I, DITALS II) teacher of Italian as a second and foreign language with 11 years of experience. She has a Bachelor’s degree in Languages, Cultures, Literature, and Translation from Università degli Studi di Roma La Sapienza, and a Master’s degree in Teaching Italian as a Second Language from Università degli Studi Roma Tre. Her Master's thesis won the Special Mention in the IVIPRO Giovanni Pollicino Award. She is now working on the creation of an educational offering that includes Italian L2/FL courses based on traditional Italian games, tabletop role-playing games, board games and videogames.
 
 ## 💬 Social connections
 
