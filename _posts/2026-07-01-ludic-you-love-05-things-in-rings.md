@@ -44,6 +44,7 @@ This paper explores how Things in Rings and the concept of the Venn diagram can 
 - **Author:** Trần Lê Khang (Ken)
 - **Email:** [khangltran103@gmail.com](mailto:khangltran103@gmail.com)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1c4eTVOTQCpBgrDUz6WY4Lgn5_UqWoXkobsAfbCx9Lsw/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 39-46)
 - **Date of publication:** 2026/07/01
 - **Cite:**

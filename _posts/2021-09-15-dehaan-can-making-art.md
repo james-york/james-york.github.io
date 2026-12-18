@@ -24,7 +24,7 @@ tags:
 - media literacy
 - multimodal communication
 - participation
-- pedagogy of Multiliteracies
+- pedagogy of multiliteracies
 - social impact games
 - so what?
 

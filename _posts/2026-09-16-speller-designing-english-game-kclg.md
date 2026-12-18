@@ -12,11 +12,11 @@ tags:
 - article
 - 📙
 - garrett speller
-- DGBLL
-- Game Design
-- Key Characteristics
-- TOEIC
-- Narrative frames
+- dgbll
+- game design
+- key characteristics
+- toeic
+- narrative frames
 - volume 8
 
 key: speller-kclg

@@ -11,7 +11,7 @@ article_header:
 tags:
 - article
 - 📔
-- academic work 
+- academic work
 - affinity spaces
 - multiliteracies
 - participation

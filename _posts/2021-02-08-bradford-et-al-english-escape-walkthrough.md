@@ -11,16 +11,16 @@ article_header:
 tags:
 - walkthrough
 - 🚶‍♂️
-- breakout games 
-- game design 
-- secondary school 
+- breakout games
+- game design
+- secondary school
 - tefl
 - volume 3
 - coleen cheryl bradford
 - vanessa brown
 - meriam el houari
-- jason minh trakis 
-- julia aroha weber 
+- jason minh trakis
+- julia aroha weber
 - jules buendgens-kosten
 key: judith-break-out-walkthrough
 show_title: false

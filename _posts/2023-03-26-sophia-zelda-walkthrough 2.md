@@ -18,7 +18,7 @@ tags:
 - high school
 - teaching
 - foreign language
-- sophia al-Khanfar
+- sophia al-khanfar
 - volume 5
 
 key: sophia-zelda-spanish

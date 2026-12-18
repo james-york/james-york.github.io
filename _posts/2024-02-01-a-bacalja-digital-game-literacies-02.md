@@ -17,7 +17,7 @@ tags:
 - curriculum inquiry
 - pedagogy
 - schooling
-- L1 English
+- l1 english
 - literacies
 
 key: alex-game-literacies-02

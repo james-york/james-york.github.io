@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/johnson-m-labov-cover.png
 tags:
 - playground
-- 🏞️
+- 🏞
 - mark johnson
 - community of practice
 - efl

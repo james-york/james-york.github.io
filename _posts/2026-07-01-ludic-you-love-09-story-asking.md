@@ -47,6 +47,7 @@ This paper explores how story-asking can be used to create imaginative and co-cr
 - **Diane Neubauer ORCID:** [0000-0002-8612-0104](https://orcid.org/0000-0002-8612-0104)
 - **Reed Riggs ORCID:** [0000-0001-5438-2903](https://orcid.org/0000-0001-5438-2903)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1avmfAyJ0JS8OooK6dkLaxko040VbNEWE7j0czjBCPF4/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 69-74)
 - **Date of publication:** 2026/07/01
 - **Cite:**

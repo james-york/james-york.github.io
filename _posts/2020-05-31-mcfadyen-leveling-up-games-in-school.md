@@ -13,13 +13,13 @@ tags:
 - playground
 - 🏞
 - education
-- educational technology 
+- educational technology
 - esports
-- game-based learning 
+- game-based learning
 - gaming
-- middle years education 
-- multimedia production 
-- student engagement 
+- middle years education
+- multimedia production
+- student engagement
 - teacher narrative
 - peer-reviewed
 - niall-mcfadyen

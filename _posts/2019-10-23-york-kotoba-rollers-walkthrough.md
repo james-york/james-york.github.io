@@ -11,7 +11,7 @@ article_header:
 tags:
 - walkthrough
 - 🚶‍♂️
-- game-based language teaching 
+- game-based language teaching
 - teacher mediation
 - tblt
 - board games

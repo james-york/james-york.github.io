@@ -45,6 +45,7 @@ This paper explores how wordless picturebooks can be used to support language le
 - **Email:** [martin.sedaghat@gmail.com](mailto:martin.sedaghat@gmail.com)
 - **ORCID:** [0009-0001-0671-2143](https://orcid.org/0009-0001-0671-2143)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1-MlMAfm8Enp546BAkw0LoBYFre_iAiOToHX4xpYv48E/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 61-68)
 - **Date of publication:** 2026/07/01
 - **Cite:**

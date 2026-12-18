@@ -45,6 +45,7 @@ This paper explores how Dobble can be used to support vocabulary learning by enc
 - **Email:** [monika.van_der_velden@utt.fr](mailto:monika.van_der_velden@utt.fr)
 - **ORCID:** [0000-0001-8630-2437](https://orcid.org/0000-0001-8630-2437)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1tfAofttkrIg5D_dABGCkW-TPhPa7HimeGM7iqE2gThA/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 32-38)
 - **Date of publication:** 2026/07/01
 - **Cite:**

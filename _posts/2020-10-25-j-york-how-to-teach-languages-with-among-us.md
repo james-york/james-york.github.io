@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/j-york-among-us.png
 tags:
 - playground
-- 🏞 
+- 🏞
 - 👩‍🚀
 - volume 2
 - james-york
@@ -19,7 +19,7 @@ tags:
 - discord
 - empowering-teachers
 - game-based-teaching
-- guide 
+- guide
 - how-to
 - mobile-game
 

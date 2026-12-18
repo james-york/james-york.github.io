@@ -44,6 +44,7 @@ This paper explores how EZWorld can be used to teach financial literacy through 
 - **Author:** Trần Lê Khang (Ken)
 - **Email:** [khangltran103@gmail.com](mailto:khangltran103@gmail.com)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1X2wCAqyHQexOytJzh0VUwIfNc9nBFrDqkG4b8C8apXk/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 51-60)
 - **Date of publication:** 2026/07/01
 - **Cite:**

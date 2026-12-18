@@ -10,8 +10,8 @@ article_header:
     src: /assets/images/reed-gm-chair-cover.png
 tags:
 - playground
-- 🏞️
-- jake reed
+- 🏞
+- jake-reed
 - board games
 - card games
 - gamemaster

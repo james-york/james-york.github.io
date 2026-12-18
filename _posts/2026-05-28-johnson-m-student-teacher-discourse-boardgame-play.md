@@ -13,8 +13,8 @@ tags:
 - 📙
 - mark johnson
 - classroom discourse
-- EFL
-- game based language learning
+- efl
+- game-based language learning
 - power dynamics
 - sinclair and coulthard’s framework
 - volume 8

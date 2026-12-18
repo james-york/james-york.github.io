@@ -10,15 +10,15 @@ article_header:
     src: /assets/images/york-iceberg-cover.png
 tags:
 - playground
-- 🏞️
-- james york
+- 🏞
+- james-york
 - board games
-- connected Learning
-- critical Game Literacy
-- game-Based Learning, 
+- connected learning
+- critical game literacy
+- game-based learning
 - gamification
-- game Design
-- iceberg Model
+- game design
+- iceberg model
 - memes
 - pedagogy of multiliteracies
 - playful pedagogy

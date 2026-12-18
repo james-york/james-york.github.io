@@ -45,6 +45,7 @@ This paper explores why Persona 5 Royal can be a powerful tool for language lear
 - **Travis Compton email:** [traviscompton83@gmail.com](mailto:traviscompton83@gmail.com)
 - **Travis Compton ORCID:** [0009-0008-3500-4980](https://orcid.org/0009-0008-3500-4980)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1qZhW0eMegAoowVUHdMe8_L7wHOoNPfkiqVo6DS4q_YY/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 85-91)
 - **Date of publication:** 2026/07/01
 - **Cite:**

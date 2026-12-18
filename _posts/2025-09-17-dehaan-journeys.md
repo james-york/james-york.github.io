@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/dehaan-journeys-header.png
 tags:
 - playground
-- 🏞️
+- 🏞
 - jonathan-dehaan
 - board games
 - achievements
@@ -19,9 +19,9 @@ tags:
 - improvement
 - journeys
 - languages
-- literacy (Noticing, Understanding, Applying)
+- literacy (noticing, understanding, applying)
 - peers
-- pedagogy of Multiliteracies
+- pedagogy of multiliteracies
 - participation
 - practical
 - reflection

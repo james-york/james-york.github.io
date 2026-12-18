@@ -13,8 +13,8 @@ tags:
 - 📔
 - volume 5
 - alex-bacalja
-- TBLT
-- TRPG
+- tblt
+- trpg
 - drama
 - narration
 - games

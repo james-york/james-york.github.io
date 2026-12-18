@@ -45,6 +45,7 @@ This paper explores how Super Smash Bros. Ultimate can support language learning
 - **James York email:** [york@meiji.ac.jp](mailto:york@meiji.ac.jp)
 - **James York ORCID:** [0000-0003-1667-7107](https://orcid.org/0000-0003-1667-7107)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/18aMOvMcKM7UCLnoGuKxXcG060qmXoldVG6VppOKQuag/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 92-105)
 - **Date of publication:** 2026/07/01
 - **Cite:**

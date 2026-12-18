@@ -11,16 +11,16 @@ article_header:
 tags:
 - walkthrough
 - 🚶‍♂️
-- creativity 
-- critical thinking 
-- curriculum 
-- grading 
-- materials 
-- multiliteracies 
-- participation 
-- remixing 
-- tabletop games 
-- teacher mediation 
+- creativity
+- critical thinking
+- curriculum
+- grading
+- materials
+- multiliteracies
+- participation
+- remixing
+- tabletop games
+- teacher mediation
 - transformation
 - volume 2
 - jonathan-dehaan

@@ -18,7 +18,7 @@ tags:
 - young learners
 - game rules
 - keep it super simple
-- l1 (Japanese)
+- l1 (japanese)
 - lesson plan
 - remixing
 - tabletop games

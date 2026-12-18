@@ -10,13 +10,13 @@ article_header:
     src: /assets/images/moinka-if-zine-cover.png
 tags:
 - playground
-- 🏞️
+- 🏞
 - monika van der velden
 - interactive fiction
 - zine
-- EFL
+- efl
 - reading and writing
-- game based language learning
+- game-based language learning
 
 key: van-der-velden-interactive-fiction-zine
 show_title: false

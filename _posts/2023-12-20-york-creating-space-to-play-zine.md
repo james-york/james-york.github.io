@@ -11,10 +11,10 @@ article_header:
 tags:
 - playground
 - 🏞
-- james york
-- SPACE
+- james-york
+- space
 - play
-- pedagogy 
+- pedagogy
 - constraints
 - safe
 - participation

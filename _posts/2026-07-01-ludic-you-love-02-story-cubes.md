@@ -45,6 +45,7 @@ This paper explores how Rory's Story Cubes can be used as a flexible, low-prep s
 - **Email:** [mark.mrwizard@gmail.com](mailto:mark.mrwizard@gmail.com)
 - **ORCID:** [0009-0001-1162-800X](https://orcid.org/0009-0001-1162-800X)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1tgq3RzGLbPXs8-lP2oxK_i-1e3BQxwi13qA1keXSj44/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 12-22)
 - **Date of publication:** 2026/07/01
 - **Cite:**

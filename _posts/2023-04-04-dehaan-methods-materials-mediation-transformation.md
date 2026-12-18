@@ -11,7 +11,7 @@ article_header:
 tags:
 - playground
 - 🏞
-- jonathan dehaan
+- jonathan-dehaan
 - goals
 - just playing games
 - method

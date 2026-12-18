@@ -45,6 +45,7 @@ This paper explores how attention to place can shape playful language learning e
 - **Donald Richardson email:** [dr229@st-andrews.ac.uk](mailto:dr229@st-andrews.ac.uk)
 - **Donald Richardson ORCID:** [0009-0006-4833-3180](https://orcid.org/0009-0006-4833-3180)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1p_xdR5DLNy_2_zC9K-rWT6C5hwrSTNx3xs1pd3FfWYM/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 75-80)
 - **Date of publication:** 2026/07/01
 - **Cite:**

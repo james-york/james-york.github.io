@@ -4,7 +4,7 @@ title: 'LLP Podcast 10 - Origin Stories 03 with Graham Stanley'
 tags:
 - podcast
 - james-york
-- origin-stories
+- origin stories
 - graham-stanley
 - tobias-staaby
 key: podcast09

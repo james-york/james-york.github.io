@@ -44,6 +44,7 @@ This paper explores how a basketball-inspired game can be adapted for language l
 - **Author:** Zachary Lubbers
 - **Email:** [zacklubbers@gmail.com](mailto:zacklubbers@gmail.com)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1gHFH6x8vZT4SFhxeExuMnk8FV6Bt0B7v0KJS24QmUbE/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 47-50)
 - **Date of publication:** 2026/07/01
 - **Cite:**

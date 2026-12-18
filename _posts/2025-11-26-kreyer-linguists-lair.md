@@ -10,10 +10,10 @@ article_header:
     src: /assets/images/kreyer-cover.png
 tags:
 - playground
-- 🏞️
+- 🏞
 - rolf kreyer
 - linguistics
-- TEFL
+- tefl
 - game-based learning
 - student engagement
 - volume 7

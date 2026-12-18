@@ -9,14 +9,14 @@ article_header:
     gradient: 'linear-gradient(135deg, rgba(147, 81, 182, .7), rgba(178, 236, 145 , .7))'
     src: /assets/images/rafaeldejongh.com-vaporwave.jpg
 tags:
-- ｖａｐｏｒｗａｖｅ 
-- aesthetic 
+- vaporwave
+- aesthetic
 - translanguaging
 - l1 use
 - mother tongue use
-- languaging 
-- nightcore 
-- playground 
+- languaging
+- nightcore
+- playground
 - volume 2
 - 🏞
 - james-york

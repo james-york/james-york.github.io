@@ -10,17 +10,17 @@ article_header:
     src: /assets/images/paul-johnson-graded-rpgs-cover.png
 tags:
 - playground
-- 🏞️
-- paul johnson
+- 🏞
+- paul-johnson
 - digital game-based language learning
-- DGBLL
+- dgbll
 - graded readers
 - extensive reading
-- extensive RPGing
+- extensive rpging
 - graded digital roleplaying games
-- graded digital RPG
+- graded digital rpg
 - word profiling
-- RPG Maker MZ
+- rpg maker mz
 - volume 8
 
 key: johnson-graded-rpgs

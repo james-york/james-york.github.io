@@ -66,7 +66,8 @@
      data-pub-date="{{ page.date | date: '%Y-%m-%d' }}"
      data-tag-volume="{{ _volume_from_tag | escape }}"
      data-volumes-url="{{ _volumes_archive_url | escape }}"
-     data-share-url="{{ _share_default_url | escape }}">
+     data-share-url="{{ _share_default_url | escape }}"
+     data-peer-reviewed="{% if page.peer_reviewed == false %}false{% elsif page.peer_reviewed == true %}true{% endif %}">
 
   <div class="jp-scholar-meta js-jp-scholar-meta" hidden></div>
 
@@ -732,16 +733,23 @@
   var reviewSection = root.querySelector('.js-jp-review-section');
   var reviewEl = root.querySelector('.js-jp-review');
   if (reviewSection && reviewEl) {
+    var peerAttr = (root.getAttribute('data-peer-reviewed') || '').toLowerCase();
     var statusLow = (metaData.reviewStatus || '').toLowerCase();
-    var isExplicitNo = statusLow.indexOf('❌') !== -1 || statusLow === 'no' || statusLow === 'false';
-    if (metaData.reviewersHTML || (!isExplicitNo && (statusLow.indexOf('✅') !== -1 || statusLow.indexOf('peer') !== -1))) {
+    var isExplicitNo = peerAttr === 'false' ||
+      statusLow.indexOf('❌') !== -1 ||
+      statusLow === 'no' ||
+      statusLow === 'false' ||
+      statusLow.indexOf('not peer') !== -1 ||
+      statusLow.indexOf('editorial') !== -1;
+    var isPeerReviewed = !isExplicitNo;
+    if (isPeerReviewed) {
       var revHtml = '<p class="jp-peer-badge"><i class="fas fa-check-circle jp-peer-icon jp-peer-icon--yes" aria-hidden="true"></i> This work has been open peer reviewed.</p>';
       if (metaData.reviewersHTML) {
         revHtml += '<p class="jp-reviewers-line"><span class="jp-muted-label">Reviewed by:</span> ' + metaData.reviewersHTML + '</p>';
       }
       reviewEl.innerHTML = revHtml;
       reviewSection.hidden = false;
-    } else if (isExplicitNo) {
+    } else {
       reviewEl.innerHTML = '<p class="jp-peer-badge"><i class="fas fa-info-circle jp-peer-icon" aria-hidden="true"></i> Editorially reviewed</p>';
       reviewSection.hidden = false;
     }

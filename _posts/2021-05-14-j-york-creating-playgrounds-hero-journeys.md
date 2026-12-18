@@ -15,14 +15,14 @@ tags:
 - james-york
 - case-study
 - computer-mediated-communication
-- connected-learning
+- connected learning
 - discord
 - efl
 - emergency-remote-teaching
 - final-fantasy-14
 - interview
 - journey
-- kotoba-rollers
+- kotoba rollers
 - mmorpg
 - multiliteracies
 - reddit

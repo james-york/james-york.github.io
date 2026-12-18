@@ -11,20 +11,20 @@ article_header:
 tags:
 - volume 2
 - activities
-- after a game 
-- any game 
-- before a game 
-- clt 
-- discussion 
-- during a game 
-- lesson plan 
-- materials 
-- mediation 
-- multiliteracies 
+- after a game
+- any game
+- before a game
+- clt
+- discussion
+- during a game
+- lesson plan
+- materials
+- mediation
+- multiliteracies
 - planning
 - ppp
-- reflecting 
-- scaffolding 
+- reflecting
+- scaffolding
 - tblt
 - teacher script
 - playground

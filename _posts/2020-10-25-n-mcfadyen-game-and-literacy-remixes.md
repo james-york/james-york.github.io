@@ -13,13 +13,13 @@ tags:
 - 🏞
 - volume 2
 - asynchronous-learning
-- game-terakoya
-- media-literacy
+- game terakoya
+- media literacy
 - middle-school
 - multiliteracies
 - remote-learning
-- teacher-narrative
-- video-games
+- teacher narrative
+- video games
 
 
 key: mcfadyen-games-and-literacy

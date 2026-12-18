@@ -15,8 +15,8 @@ tags:
 - tabletop games
 - dungeons and dragons
 - efl
-- creative thinking 
-- PowerPoint
+- creative thinking
+- powerpoint
 - volume 6
 
 key: smith-trpg

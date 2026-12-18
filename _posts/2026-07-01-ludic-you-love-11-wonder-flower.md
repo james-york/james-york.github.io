@@ -47,6 +47,7 @@ This paper explores how a pixelated city setting can support language learning, 
 - **Erik X. Raj email:** [eraj@monmouth.edu](mailto:eraj@monmouth.edu)
 - **Erik X. Raj ORCID:** [0000-0002-9699-8789](https://orcid.org/0000-0002-9699-8789)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1rEn1gNsr6LxE0fEDBxcPY_7_lew3P8qzrwmX-RDCrv4/edit?usp=sharing)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 81-84)
 - **Date of publication:** 2026/07/01
 - **Cite:**

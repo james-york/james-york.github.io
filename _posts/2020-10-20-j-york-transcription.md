@@ -12,7 +12,7 @@ tags:
 - article
 - 📔
 - volume 2
-- board-games
+- board games
 - caf-model
 - smartphones
 - tblt

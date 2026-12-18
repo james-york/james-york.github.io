@@ -13,7 +13,7 @@ tags:
 - playground
 - 🏞
 - sociocultural theory
-- bridging Activities
+- bridging activities
 - explore
 - examine
 - extend

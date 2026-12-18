@@ -4,7 +4,7 @@ title: 'LLP Podcast 09 - Origin Stories 02 with Aaron and Ben'
 tags:
 - podcast
 - james-york
-- origin-stories
+- origin stories
 - ben-thanyawatpokin
 - aaron-hung
 key: podcast09

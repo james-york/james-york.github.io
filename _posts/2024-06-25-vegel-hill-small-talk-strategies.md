@@ -16,7 +16,7 @@ tags:
 - game development
 - gblt
 - interaction
-- playtesting 
+- playtesting
 - small talk
 - spontaneously spoken speech
 - volume 6

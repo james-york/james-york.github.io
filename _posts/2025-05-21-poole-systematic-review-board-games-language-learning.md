@@ -11,7 +11,7 @@ article_header:
 tags:
 - article
 - 📙
-- fred poole
+- fred-poole
 - board games
 - ludic language pedagogy
 - systematic review

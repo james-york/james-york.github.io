@@ -10,11 +10,11 @@ article_header:
     src: /assets/images/compton-extensive-rpging-header.png
 tags:
 - playground
-- 🏞️
+- 🏞
 - travis compton
 - reading
-- extensive Reading
-- video Games
+- extensive reading
+- video games
 - rpgs
 - digital game-based learning
 - volume 7

@@ -13,7 +13,7 @@ tags:
 - 📙
 - fasih raza
 - alishba asad
-- game-based L2 courses
+- game-based l2 courses
 - game-based language learning
 - course design
 - curriculum design

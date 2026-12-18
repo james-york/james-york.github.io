@@ -45,6 +45,7 @@ This paper explores how a familiar board game can be reimagined for reflection, 
 - **Email:** [dehaan@u-shizuoka-ken.ac.jp](mailto:dehaan@u-shizuoka-ken.ac.jp)
 - **ORCID:** [0000-0002-4775-4112](https://orcid.org/0000-0002-4775-4112)
 - **Google Doc:** [Submission / working draft](https://docs.google.com/document/d/1L5jsETjzKC6ZQpo2T1vr1M2i4rLzsjL7pHBCN-NBEFA/edit)
+- **Review status:** Open peer reviewed
 - **Volume and page numbers:** *Ludic Language Pedagogy* Special Issue: *The Ludic You Love* (pp. 1-11)
 - **Date of publication:** 2026/07/01
 - **Cite:**

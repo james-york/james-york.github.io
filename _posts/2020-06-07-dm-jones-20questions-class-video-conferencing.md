@@ -22,7 +22,7 @@ tags:
 - parlor games
 - peer editing
 - practice reflection
-- video conferencing 
+- video conferencing
 - dm-jones
 
 key: dm-jones-20questions-class-video-conferencing
