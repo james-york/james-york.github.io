@@ -35,6 +35,7 @@ sharing: true
 <meta name="citation_publication_date" content="2026/12/20">
 <meta name="citation_journal_title" content="Ludic Language Pedagogy">
 <meta name="citation_volume" content="8">
+<meta name="citation_doi" content="10.55853/llp_v8Wt1">
 <meta name="citation_pages" content="86-106">
 <meta name="citation_firstpage" content="86">
 <meta name="citation_lastpage" content="106">
@@ -60,7 +61,7 @@ sharing: true
 
 - **Cite:**
 
-> Richardson, D. (2026). The P-Team: A Location-Based Game for Learning English. *Ludic Language Pedagogy*, *8*, 86–106.
+> Richardson, D. (2026). The P-Team: A Location-Based Game for Learning English. *Ludic Language Pedagogy*, *8*, 86–106. [https://doi.org/10.55853/llp_v8Wt1](https://doi.org/10.55853/llp_v8Wt1)
 
 ## Download
 

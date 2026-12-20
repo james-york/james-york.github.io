@@ -35,6 +35,7 @@ sharing: true
 <meta name="citation_publication_date" content="2026/09/16">
 <meta name="citation_journal_title" content="Ludic Language Pedagogy">
 <meta name="citation_volume" content="8">
+<meta name="citation_doi" content="10.55853/llp_v8Ar2">
 <meta name="citation_pages" content="55-85">
 <meta name="citation_abstract" content="This exploratory study examines learner perceptions of Adventures in Anglonia, a game designed around the Key Characteristics of a Learning Game framework. Students generally responded positively to the game’s challenge, curiosity, fantasy, and control features, suggesting that the design choices were largely aligned with the intended learning goals.">
 <meta name="citation_publisher" content="Ludic Language Pedagogy">
@@ -56,7 +57,7 @@ sharing: true
 
 - **Cite:**
 
-> Speller, G. (2026). Designing an English learning game based on the “Key Characteristics of a Learning Game” framework: An exploratory study of learner perceptions. *Ludic Language Pedagogy*, *8*, 55-85.
+> Speller, G. (2026). Designing an English learning game based on the “Key Characteristics of a Learning Game” framework: An exploratory study of learner perceptions. *Ludic Language Pedagogy*, *8*, 55-85. [https://doi.org/10.55853/llp_v8Ar2](https://doi.org/10.55853/llp_v8Ar2)
 
 ## Download
 
