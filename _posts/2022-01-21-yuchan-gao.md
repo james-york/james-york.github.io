@@ -39,7 +39,7 @@ Blanche is a PhD candidate and research assistant in Learning, Literacies, and T
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-6216-2801)
+- [ORCID](https://orcid.org/0000-0002-6216-2801)
 - [AAAL Database](https://www.aaal-gsc.org/event-planning-sub-committee)
 
 ## 💬 Social connections

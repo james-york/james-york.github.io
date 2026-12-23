@@ -40,7 +40,7 @@ Marc Jones is an English Instructor at universities in Japan who does research. 
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-2004-1809)
+- [ORCID](https://orcid.org/0000-0002-2004-1809)
 - [Google Scholar](https://scholar.google.com/citations?user=71T9dCsAAAAJ&hl=en)
 - [ResearchGate](https://www.researchgate.net/profile/Marc_Jones8)
 - [Homepage](http://marcjones.tokyo/)

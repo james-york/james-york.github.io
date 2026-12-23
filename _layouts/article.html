@@ -26,7 +26,18 @@ type: article
 <div class="layout--article">
   {%- include article/top/custom.html -%}
 
-  <div class="article__content" itemprop="articleBody">{{ content }}</div>
+  <div class="article__content" itemprop="articleBody">
+    {{ content }}
+    {%- assign _is_member_page = false -%}
+    {%- if page.tags contains 'member-uncommon' or page.tags contains 'member-rare' or page.tags contains 'member-epic' or page.tags contains 'member-legendary' or page.tags contains 'author' or page.tags contains 'reviewer' or page.tags contains 'previous reviewer' or page.tags contains 'board' -%}
+      {%- assign _is_member_page = true -%}
+    {%- elsif page.institution and page.country -%}
+      {%- assign _is_member_page = true -%}
+    {%- endif -%}
+    {%- if _is_member_page -%}
+      {%- include member-publications.html -%}
+    {%- endif -%}
+  </div>
 
   {%- if _sharing -%}
     <section class="article__sharing d-print-none">{%- include sharing.html -%}</section>

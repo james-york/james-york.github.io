@@ -38,7 +38,7 @@ Thorkild’s work focuses on exploring links between games and dialogue, games a
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0001-8053-8377)
+- [ORCID](https://orcid.org/0000-0001-8053-8377)
 - [Google Scholar Profile](https://scholar.google.com/citations?user=09YB6HAAAAAJ&hl=da&oi=ao)
 - [ResearchGate](https://www.researchgate.net/profile/Thorkild_Hanghoj)
 - [Academia.edu](https://aalborg.academia.edu/ThorkildHangh%C3%B8j)

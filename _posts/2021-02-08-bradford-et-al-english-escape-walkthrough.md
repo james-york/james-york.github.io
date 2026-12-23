@@ -55,7 +55,7 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Coleen Cheryl Bradford, Vanessa Brown, Meriam El Houari, Jason Minh Trakis, Julia Aroha Weber, Jules Buendgens-Kosten
+- **Authors:** Coleen Cheryl Bradford, Vanessa Brown, Meriam El Houari, Jason Minh Trakis, Julia Aroha Weber, [Jules Buendgens-Kosten]({% post_url 2021-09-16-jules-buendgens-kosten %})
 - **Reviewed by:** [Marc Jones]({% post_url 2020-04-21-marc-jones %}), [Stamatia Savvani]({% post_url 2020-09-17-stamatia-savvani %}), [Adam Sheard]({% post_url 2020-08-08-adam-sheard %})
 - **Volume and page numbers:** 3 (p. 1 – 20)
 - **Date of publication:** 2021/02/08

@@ -42,7 +42,7 @@ I'd be very interested in hearing from teachers and students, especially to see 
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-3153-9223)
+- [ORCID](https://orcid.org/0000-0002-3153-9223)
 
 ## 💬 Social connections
 

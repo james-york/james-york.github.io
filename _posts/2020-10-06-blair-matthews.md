@@ -39,7 +39,7 @@ I am a teaching fellow at the University of St Andrews. I am module convenor for
 ## 🧪 Research connections
 
 - [Homepage](https://risweb.st-andrews.ac.uk/portal/en/persons/blair-matthews(b370f5c0-ef17-4950-af03-3a3901e68744.html)
-- [Orcid](https://orcid.org/0000-0002-1604-9437)
+- [ORCID](https://orcid.org/0000-0002-1604-9437)
 - [Google Scholar](https://scholar.google.co.uk/citations?user=SDSeb48AAAAJ&hl=en)
 
 ## 🐦 Social connections

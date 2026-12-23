@@ -48,8 +48,8 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Paul Johnson
-- **Reviewed by:** [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [Marc Jones]({% post_url 2020-04-21-marc-jones %}), [Blair Matthews]({% post_url 2020-10-06-blair-matthews %}), Jacob Reed, [Benjamin Thanyawatpokin]({% post_url 2019-03-28-ben-thanyawatpokin %}), [James York]({% post_url 2019-03-28-james-york %})
+- **Authors:** [Paul Johnson]({% post_url 2021-09-16-paul-johnson %})
+- **Reviewed by:** [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [Marc Jones]({% post_url 2020-04-21-marc-jones %}), [Blair Matthews]({% post_url 2020-10-06-blair-matthews %}), [Jacob Reed]({% post_url 2022-09-22-jake-reed %}), [Benjamin Thanyawatpokin]({% post_url 2019-03-28-ben-thanyawatpokin %}), [James York]({% post_url 2019-03-28-james-york %})
 - **Volume and page numbers:** 3 (p. 83 – 92)
 - **Date of publication:** 2021/05/14
 - **Keywords:** Gamification, Narrative uncertainty, Roll the dice, Tabletop roleplaying

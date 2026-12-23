@@ -51,7 +51,7 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Terry Fredrickson, Suchart Kevin Lotscher
+- **Authors:** [Terry Fredrickson]({% post_url 2021-12-21-terry-fredrickson %}), Suchart Kevin Lotscher
 - **Reviewed by:** [Rosemere Bard]({% post_url 2021-05-15-rose-bard %}), [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [D.M. Jones]({% post_url 2019-03-28-dm-jones %}), [James York]({% post_url 2019-03-28-james-york %})
 - **Volume and page numbers:** 3 (p. 196 – 204)
 - **Date of publication:** 2021/12/14

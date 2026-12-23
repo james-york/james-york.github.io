@@ -1,0 +1,79 @@
+{%- capture _newline %}
+{% endcapture -%}
+{%- assign _member_slug = page.path | split: '/' | last | remove: '.md' -%}
+{%- assign _slug_space = _member_slug | append: ' ' -%}
+{%- assign _slug_pct = _member_slug | append: '%' -%}
+{%- assign _member_href = 'href="' | append: page.url | append: '"' -%}
+{%- assign _member_md_url = '](' | append: page.url | append: ')' -%}
+{%- assign _authored_html = '' -%}
+{%- assign _reviewed_html = '' -%}
+{%- assign _authored_count = 0 -%}
+{%- assign _reviewed_count = 0 -%}
+
+{%- for _post in site.posts -%}
+  {%- assign _is_pub = false -%}
+  {%- assign _pub_type = '' -%}
+  {%- if _post.tags contains 'article' -%}
+    {%- assign _is_pub = true -%}
+    {%- assign _pub_type = 'Article' -%}
+  {%- elsif _post.tags contains 'walkthrough' -%}
+    {%- assign _is_pub = true -%}
+    {%- assign _pub_type = 'Walkthrough' -%}
+  {%- elsif _post.tags contains 'playground' -%}
+    {%- assign _is_pub = true -%}
+    {%- assign _pub_type = 'Playground' -%}
+  {%- endif -%}
+
+  {%- if _is_pub -%}
+    {%- assign _has_member = false -%}
+    {%- if _post.content contains _slug_space or _post.content contains _slug_pct or _post.content contains _member_href or _post.content contains _member_md_url -%}
+      {%- assign _has_member = true -%}
+    {%- endif -%}
+
+    {%- if _has_member -%}
+      {%- assign _is_author = false -%}
+      {%- assign _is_reviewer = false -%}
+      {%- assign _lines = _post.content | split: _newline -%}
+      {%- for _line in _lines -%}
+        {%- if _line contains _slug_space or _line contains _slug_pct or _line contains _member_href or _line contains _member_md_url -%}
+          {%- assign _line_lower = _line | downcase -%}
+          {%- if _line_lower contains '**author:' or _line_lower contains '**authors:' or _line_lower contains '<strong>author:' or _line_lower contains '<strong>authors:' -%}
+            {%- assign _is_author = true -%}
+          {%- endif -%}
+          {%- if _line_lower contains '**reviewed by:' or _line_lower contains '**peer reviewer' or _line_lower contains '**reviewer:' or _line_lower contains '**reviewers:' or _line_lower contains '<strong>reviewed by:' or _line_lower contains '<strong>peer reviewer' or _line_lower contains '<strong>reviewer:' or _line_lower contains '<strong>reviewers:' -%}
+            {%- assign _is_reviewer = true -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if _is_author -%}
+        {%- assign _authored_count = _authored_count | plus: 1 -%}
+        {%- capture _entry -%}<li><a href="{{ _post.url | relative_url }}">{{ _post.title }}</a> <em>({{ _pub_type }})</em></li>{%- endcapture -%}
+        {%- assign _authored_html = _authored_html | append: _entry -%}
+      {%- endif -%}
+      {%- if _is_reviewer -%}
+        {%- assign _reviewed_count = _reviewed_count | plus: 1 -%}
+        {%- capture _entry -%}<li><a href="{{ _post.url | relative_url }}">{{ _post.title }}</a> <em>({{ _pub_type }})</em></li>{%- endcapture -%}
+        {%- assign _reviewed_html = _reviewed_html | append: _entry -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if _authored_count > 0 or _reviewed_count > 0 -%}
+<section class="member-publications">
+  {%- if _authored_count > 0 -%}
+  <h2 id="authored">✍️ Authored ({{ _authored_count }})</h2>
+  <ul>
+    {{ _authored_html }}
+  </ul>
+  {%- endif -%}
+
+  {%- if _reviewed_count > 0 -%}
+  <h2 id="reviewed">🔎 Reviewed ({{ _reviewed_count }})</h2>
+  <ul>
+    {{ _reviewed_html }}
+  </ul>
+  {%- endif -%}
+</section>
+{%- endif -%}

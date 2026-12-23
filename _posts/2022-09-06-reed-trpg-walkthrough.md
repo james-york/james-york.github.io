@@ -49,7 +49,7 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Reed, J.
+- **Authors:** [Reed, J.]({% post_url 2022-09-22-jake-reed %})
 - **Reviewed by:** [Fabio Spano]({% post_url 2020-10-05-fabio-spano %}), [Paul T. Johnson]({% post_url 2021-09-16-paul-johnson %}) and [Yuchan Gao (Blanche)]({% post_url 2022-01-21-yuchan-gao %})
 - **Volume and page numbers:** 4 (p. 53–70)
 - **Date of publication:** 2022/09/06

@@ -44,7 +44,7 @@ I also designed and commercialized Linguapolis, a board game for teaching conver
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-8354-020X)
+- [ORCID](https://orcid.org/0000-0002-8354-020X)
 - [Google Scholar Profile](https://scholar.google.com/citations?user=SLOADhQAAAAJ&hl=en)
 - [ResearchGate](https://www.researchgate.net/profile/Vita_Kogan)
 - [Academia.edu](https://barcelona.academia.edu/VitaKogan)

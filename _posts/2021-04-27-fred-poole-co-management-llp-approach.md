@@ -40,7 +40,7 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Fred Poole
+- **Authors:** [Fred Poole]({% post_url 2019-03-28-fred-poole %})
 - **Reviewed by:** [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [Blair Matthews]({% post_url 2020-10-06-blair-matthews %}), [Niall McFadyen]({% post_url 2020-04-23-niall-mcfadyen %}), [Adam Sheard]({% post_url 2020-08-08-adam-sheard %}), [Fabio Spano]({% post_url 2020-10-05-fabio-spano %}), [Benjamin Thanyawatpokin]({% post_url 2019-03-28-ben-thanyawatpokin %})
 - **Volume and page numbers:** 3 (p. 48 – 59)
 - **Date of publication:** 2021/04/27

@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/johnson-2026-cover.png
 tags:
 - article
-- 📙
+- 📔
 - mark johnson
 - classroom discourse
 - efl

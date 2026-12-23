@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/speller-kclg-cover.png
 tags:
 - article
-- 📙
+- 📔
 - garrett speller
 - dgbll
 - game design

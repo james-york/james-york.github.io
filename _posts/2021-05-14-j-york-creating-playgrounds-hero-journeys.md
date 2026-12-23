@@ -55,8 +55,8 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** James York
-- **Reviewed by:** Rosemere Bard, [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [Marc Jones]({% post_url 2020-04-21-marc-jones %})
+- **Authors:** [James York]({% post_url 2019-03-28-james-york %})
+- **Reviewed by:** [Rosemere Bard]({% post_url 2021-05-15-rose-bard %}), [Jonathan deHaan]({% post_url 2019-03-28-jonathan-dehaan %}), [Marc Jones]({% post_url 2020-04-21-marc-jones %})
 - **Volume and page numbers:** 3 (p. 60 – 82)
 - **Date of publication:** 2021/05/14
 - **Keywords:** Case study, Computer-mediated Communication, Connected learning, Discord, EFL, Emergency remote teaching, Final Fantasy 14, Interview, Journey, Kotoba Rollers, MMORPG, Multiliteracies, Reddit, Social pedagogy, Student perspectives, TBLT, Transformation

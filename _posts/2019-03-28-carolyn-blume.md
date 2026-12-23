@@ -42,7 +42,7 @@ Carolyn Blume is currently a research associate at the Leuphana University in No
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-4788-593X)
+- [ORCID](https://orcid.org/0000-0002-4788-593X)
 - [ResearchGate](https://www.researchgate.net/profile/Carolyn_Blume3)
 - [Academia.edu](https://leuphana.academia.edu/CarolynBlume)
 - [Homepage](http://caroblume.weebly.com/)

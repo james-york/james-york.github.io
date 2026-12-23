@@ -41,7 +41,7 @@ Alexander Bacalja is a lecturer in language and literacy and member of the Langu
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-2440-1488)
+- [ORCID](https://orcid.org/0000-0002-2440-1488)
 - [Google Scholar Profile](https://scholar.google.com.au/citations?user=cWeWCbYAAAAJ&hl=en)
 - [ResearchGate](https://www.researchgate.net/profile/Alex-Bacalja)
 - [Academia.edu](https://unimelb.academia.edu/AlexanderBacalja)

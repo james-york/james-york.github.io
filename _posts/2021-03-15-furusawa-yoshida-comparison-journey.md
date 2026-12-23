@@ -55,7 +55,7 @@ sharing: true
 
 ## Metadata
 
-- **Authors:** Kazuna Furusawa & Haruna Yoshida
+- **Authors:** [Kazuna Furusawa]({% post_url 2021-03-25-kazuna-furusawa %}) & Haruna Yoshida
 - **Reviewed by:** [Blair Matthews]({% post_url 2020-10-06-blair-matthews %}), [Frederick Poole]({% post_url 2019-03-28-fred-poole %}), [Fabio Spano]({% post_url 2020-10-05-fabio-spano %}), [Benjamin Thanyawatpokin]({% post_url 2019-03-28-ben-thanyawatpokin %}), [James York]({% post_url 2019-03-28-james-york %})
 - **Volume and page numbers:** 3 (p. 26 – 36)
 - **Date of publication:** 2021/03/15

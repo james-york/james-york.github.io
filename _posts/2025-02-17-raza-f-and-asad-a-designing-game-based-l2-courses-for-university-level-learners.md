@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/raza-cover.png
 tags:
 - article
-- 📙
+- 📔
 - fasih raza
 - alishba asad
 - game-based l2 courses

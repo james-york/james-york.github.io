@@ -39,7 +39,7 @@ Monika is a full-time English language teacher at the University of Technology o
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0001-8630-2437)
+- [ORCID](https://orcid.org/0000-0001-8630-2437)
 - [Google Scholar Profile](https://scholar.google.com/citations?user=Wqi7k0wAAAAJ&hl=en)
 - [ResearchGate](https://www.researchgate.net/profile/Monika-Van-Der-Velden)
 - [Academia.edu](https://utt.academia.edu/MiekeVanDerVelden)

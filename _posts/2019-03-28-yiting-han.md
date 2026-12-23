@@ -38,7 +38,7 @@ Yiting is a PhD candidate at the University of Arizona, with a focus on Second L
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0003-0517-2381)
+- [ORCID](https://orcid.org/0000-0003-0517-2381)
 - [Google Scholar Profile](https://scholar.google.com/citations?user=33RFwjsAAAAJ&hl=en)
 - [ResearchGate](https://www.researchgate.net/profile/Yiting_Han)
 - [Academia.edu](https://arizona.academia.edu/YITINGHAN)

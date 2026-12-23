@@ -41,7 +41,7 @@ I have been teaching in literacy for 23 years, with background in teaching world
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-9767-2406)
+- [ORCID](https://orcid.org/0000-0002-9767-2406)
 - [Google Scholar Profile](https://scholar.google.com/citations?hl=en&user=X5uQUOoAAAAJ)
 - [ResearchGate](https://www.researchgate.net/profile/James-Erekson-2)
 

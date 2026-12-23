@@ -10,7 +10,7 @@ article_header:
     src: /assets/images/poole-systematic-review-cover.png
 tags:
 - article
-- 📙
+- 📔
 - fred-poole
 - board games
 - ludic language pedagogy

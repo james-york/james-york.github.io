@@ -48,7 +48,7 @@ sharing: true
 
 ## Metadata
 
-- **Author:** Jake Reed
+- **Author:** [Jake Reed]({% post_url 2022-09-22-jake-reed %})
 - **Reviewed by:** [Robb McCollum]({% post_url 2022-07-16-robb-mccollum %}), [Monika van der Velden]({% post_url 2024-04-18-monika-van-der-velden %}), and [James York]({% post_url 2019-03-28-james-york %})
 - **Volume and page numbers:** 6 (p. 108 – 122)
 - **Date of publication:** 2024/11/06

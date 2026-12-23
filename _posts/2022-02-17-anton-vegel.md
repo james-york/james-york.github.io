@@ -43,4 +43,4 @@ Anton has researched and published on a range of topics such as language and nat
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0002-2633-0169)
+- [ORCID](https://orcid.org/0000-0002-2633-0169)

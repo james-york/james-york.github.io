@@ -38,7 +38,7 @@ Ben is currently an English language teacher and researcher at Ritsumeikan Unive
 
 ## 🧪 Research connections
 
-- [Orcid](https://orcid.org/0000-0001-6619-4459)
+- [ORCID](https://orcid.org/0000-0001-6619-4459)
 
 # 📰 Publications
 
